@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>banddoctor — Hyperspectral Band &amp; SRF Coverage Auditor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>banddoctor</h1>
+      <span class="tagline">Pre-flight hyperspectral band &amp; SRF coverage auditor (client-side, zero upload)</span>
+    </div>
+    <span id="topVerdict" class="badge badge-PASS">PASS</span>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2 class="section-title">1. Source Metadata</h2>
+        <div class="field">
+          <label for="exampleSelect">Built-in examples</label>
+          <select id="exampleSelect"></select>
+          <div id="quickChips" class="chips"></div>
+        </div>
+        <div class="field">
+          <label class="dropzone" id="sourceDrop">
+            <input type="file" id="sourceFile" accept=".hdr,.csv,.txt,.json">
+            Drop an ENVI <code>.hdr</code>, <code>.csv</code>, or <code>.json</code> file here, or click to browse
+          </label>
+        </div>
+        <div class="field">
+          <label for="sourceText">Metadata text (editable — audits live)</label>
+          <textarea id="sourceText" spellcheck="false"></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="section-title">2. Target Sensor &amp; Overrides</h2>
+        <div class="field">
+          <label for="sensorSelect">Built-in target sensor</label>
+          <select id="sensorSelect"></select>
+        </div>
+        <div class="field">
+          <label class="dropzone" id="srfDrop">
+            <input type="file" id="srfFile" accept=".csv,.txt,.json">
+            Optional: load custom SRF table (<code>.csv</code> / <code>.json</code>)
+          </label>
+          <div id="customSrfStatus" class="muted-note hidden" style="margin-top:6px;"></div>
+        </div>
+        <div class="grid-2 field">
+          <div>
+            <label for="unitsOverride">Units override</label>
+            <select id="unitsOverride">
+              <option value="">(from file)</option>
+              <option value="nm">nm</option>
+              <option value="um">um</option>
+            </select>
+          </div>
+          <div>
+            <label for="badBandsInput">Extra bad bands (1-based)</label>
+            <input type="text" id="badBandsInput" placeholder="e.g. 1-10, 95-108">
+          </div>
+        </div>
+        <div class="grid-3 field">
+          <div>
+            <label for="passCov">PASS &ge;</label>
+            <input type="number" id="passCov" min="0" max="1" step="0.01" value="0.98">
+          </div>
+          <div>
+            <label for="failCov">FAIL &lt;</label>
+            <input type="number" id="failCov" min="0" max="1" step="0.01" value="0.60">
+          </div>
+          <div>
+            <label for="failShift">|shift|/w &gt;</label>
+            <input type="number" id="failShift" min="0" max="2" step="0.01" value="0.20">
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="main">
+      <div id="errorBox" class="error-box hidden"></div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="label">Overall Verdict</div>
+          <div class="value" id="kpiVerdict">-</div>
+          <div class="sub" id="kpiMode">-</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Source Bands</div>
+          <div class="value" id="kpiBands">-</div>
+          <div class="sub" id="kpiUnits">-</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Target Band Counts</div>
+          <div class="value" id="kpiCounts">-</div>
+          <div class="sub" id="kpiSensor">-</div>
+        </div>
+        <div class="kpi">
+          <div class="label">Valid Support</div>
+          <div class="value" id="kpiSupport">-</div>
+          <div class="sub" id="kpiTime">-</div>
+        </div>
+      </div>
+
+      <section id="issuesCard" class="card hidden">
+        <h2 class="section-title">Header &amp; Unit Checks</h2>
+        <div id="issuesList" class="issues-list"></div>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2 class="section-title" style="margin:0;">SRF Overlay Diagnostic</h2>
+          <div class="btn-group">
+            <button type="button" class="btn" id="btnDownloadSvg">Download SVG</button>
+            <button type="button" class="btn" id="btnCopyJson">Copy JSON</button>
+            <button type="button" class="btn" id="btnDownloadJson">Download JSON</button>
+          </div>
+        </div>
+        <div id="svgWrap" class="svg-wrap"></div>
+        <div id="supportStrip" class="support-strip"></div>
+      </section>
+
+      <section class="card">
+        <div class="toolbar">
+          <h2 class="section-title" style="margin:0;">Per-Band Diagnostics</h2>
+          <div class="btn-group" id="filterBtns">
+            <button type="button" class="btn active" data-filter="ALL">All</button>
+            <button type="button" class="btn" data-filter="FAIL">FAIL</button>
+            <button type="button" class="btn" data-filter="WARN">WARN</button>
+            <button type="button" class="btn" data-filter="PASS">PASS</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Band</th>
+                <th class="num">Center (nm)</th>
+                <th class="num">Width (nm)</th>
+                <th class="num">Coverage</th>
+                <th class="num">Shift (nm)</th>
+                <th>Gaps (lost)</th>
+                <th>Verdict</th>
+              </tr>
+            </thead>
+            <tbody id="bandRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

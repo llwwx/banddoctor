@@ -1,0 +1,13 @@
+补充声明
+
+1. 内置传感器光谱响应函数（SRF）口径
+   src/banddoctor/data/sensors.json 与 space/data.js 中内置的 Sentinel-2A/2B MSI、Landsat 8/9 OLI/OLI-2 与 EnMAP HSI 响应曲线由公开标称中心波长与半高宽（FWHM）按超高斯模型（多光谱 p=6，高光谱 EnMAP p=2）在 1 nm 网格采样并截断于 r < 1e-3 生成，并非 ESA、USGS 或 GFZ 发布的实测标定 SRF 数据表。生产环境如需采用官方实测 SRF 表格，可通过 CLI 的 --srf 参数、Python API 的 load_srf_file 或静态网页端的自定义 SRF 上传入口加载。
+
+2. 基准光谱库口径
+   benchmarks/spectra.py 中的 9 类地物光谱（vegetation、dry_vegetation、soil、water、snow、asphalt、concrete、kaolinite、calcite）为基于典型吸收特征构造的参数化合成解析光谱，用于离线可复现地量化重采样失真与消融对比，未引入外部实测野外光谱库文件。
+
+3. 性能基准与代码量口径
+   benchmarks/results/perf.json 中的 142.3× 审计提速与 147.8× 端到端提速在本地空闲 CPU 条件下测得；当宿主机存在其他高负载后台进程时，绝对耗时与倍速会随系统调度产生波动。重构将核心包模块数由 12 个缩减至 6 个（-50.0%），因在 core.py 中引入了无排序单遍快速路径与 4 元素中位数网络以达成 >100× 提速目标，物理行数由 974 行降至 835 行（-14.3%），逻辑有效代码行（SLOC）由 770 行降至 677 行（-12.1%）。
+
+4. 适用边界
+   banddoctor 执行的是重采样前的光谱元数据与 SRF 覆盖几何审计，不读取影像像元矩阵，也不执行大气校正、辐射定标或几何配准核验；对于输入头文件元数据本身造假但格式自洽的情形，工具无法脱离像元信号单独判定物理真伪。

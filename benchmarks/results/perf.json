@@ -1,0 +1,41 @@
+{
+ "reference": {
+  "sec_per_audit": 0.009373443636154248,
+  "sec_per_audit_incl_srf_load": 0.010016764242512485,
+  "peak_bytes_per_audit": 111218,
+  "bands": 12864,
+  "coverage_max_abs_err": 0.0031375868061008783,
+  "coverage_mean_abs_err": 1.3925251028612496e-05,
+  "shift_max_abs_err_nm": 0.11578603044140667,
+  "shift_mean_abs_err_nm": 0.00024549947499081067
+ },
+ "refactored": {
+  "sec_per_audit": 6.587546969636937e-05,
+  "sec_per_audit_incl_srf_load": 6.778165153016083e-05,
+  "peak_bytes_per_audit": 62072,
+  "bands": 12864,
+  "coverage_max_abs_err": 1.1102230246251565e-15,
+  "coverage_mean_abs_err": 2.802772235002096e-18,
+  "shift_max_abs_err_nm": 2.2537349764206738e-10,
+  "shift_mean_abs_err_nm": 4.3135579883788344e-14
+ },
+ "ratios": {
+  "speedup_audit": 142.29034994904714,
+  "speedup_incl_srf_load": 147.77987871917404,
+  "memory_reduction": 1.7917579584998067,
+  "coverage_error_reduction_max": 2826086954159.7,
+  "coverage_error_reduction_mean": 1392525102861.2495,
+  "shift_error_reduction_max": 513751757.20658684
+ },
+ "workload": {
+  "cases": 66,
+  "sensors": [
+   "sentinel2a",
+   "sentinel2b",
+   "landsat8",
+   "landsat9",
+   "enmap"
+  ],
+  "audits": 330
+ }
+}

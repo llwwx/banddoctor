@@ -1,0 +1,156 @@
+{
+ "broken/deleted_bands_no_fwhm.csv": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [],
+  "fail": [
+   "B10"
+  ],
+  "warn": []
+ },
+ "broken/duplicate_wavelength.json": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [
+   "DUPLICATE_WAVELENGTH"
+  ],
+  "fail": [],
+  "warn": []
+ },
+ "broken/length_desync.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [
+   "LEN_BBL",
+   "LEN_FWHM",
+   "LEN_WAVELENGTH"
+  ],
+  "fail": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B8A",
+   "B9",
+   "B10",
+   "B11",
+   "B12"
+  ],
+  "warn": []
+ },
+ "broken/missing_units.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [
+   "UNITS_MISSING"
+  ],
+  "fail": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B8A",
+   "B9",
+   "B10",
+   "B11",
+   "B12"
+  ],
+  "warn": []
+ },
+ "broken/unit_nm_declared_um_values.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [
+   "UNITS_MAGNITUDE"
+  ],
+  "fail": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B8A",
+   "B9",
+   "B10",
+   "B11",
+   "B12"
+  ],
+  "warn": []
+ },
+ "broken/unit_um_declared_nm_values.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [
+   "UNITS_MAGNITUDE"
+  ],
+  "fail": [
+   "B1",
+   "B2",
+   "B3",
+   "B4",
+   "B5",
+   "B6",
+   "B7",
+   "B8",
+   "B8A",
+   "B9",
+   "B10",
+   "B11",
+   "B12"
+  ],
+  "warn": []
+ },
+ "broken/vnir_swir_inversion.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [
+   "ORDER_INVERSION"
+  ],
+  "fail": [],
+  "warn": []
+ },
+ "broken/water_gap_edge_truncation.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "FAIL",
+  "issues": [],
+  "fail": [
+   "B1",
+   "B10"
+  ],
+  "warn": [
+   "B12"
+  ]
+ },
+ "healthy/full_range.csv": {
+  "sensor": "sentinel2a",
+  "verdict": "PASS",
+  "issues": [],
+  "fail": [],
+  "warn": []
+ },
+ "healthy/full_range_nm.hdr": {
+  "sensor": "sentinel2a",
+  "verdict": "PASS",
+  "issues": [],
+  "fail": [],
+  "warn": []
+ },
+ "healthy/full_range_um.json": {
+  "sensor": "sentinel2a",
+  "verdict": "PASS",
+  "issues": [],
+  "fail": [],
+  "warn": []
+ }
+}

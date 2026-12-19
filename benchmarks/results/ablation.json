@@ -1,0 +1,1925 @@
+{
+ "all_seeds": {
+  "Baseline": {
+   "recall": [
+    0.3317526414177651,
+    0.024687990912202782
+   ],
+   "far": [
+    0.0040850044833567,
+    0.000476338524876179
+   ],
+   "f1": [
+    0.47765729098355686,
+    0.029625971904353662
+   ],
+   "fail_precision": [
+    0.9269360271113619,
+    0.03136980732817765
+   ],
+   "fail_recall": [
+    0.3276520929285233,
+    0.024201850076349247
+   ],
+   "fail_f1": [
+    0.48394532912833454,
+    0.03052743777603777
+   ],
+   "file_detect": [
+    0.44666666666666666,
+    0.05545769158156113
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    460.4,
+    5.535341001239218
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.1986282888857502,
+    0.005382116816513495
+   ],
+   "missed": [
+    417.8,
+    18.79787222001469
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.026881148961634294,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.0,
+    "length_desync": 0.7333333333333334,
+    "missing_units": 0.5,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M1": {
+   "recall": [
+    0.3317526414177651,
+    0.024687990912202782
+   ],
+   "far": [
+    0.0040850044833567,
+    0.000476338524876179
+   ],
+   "f1": [
+    0.47765729098355686,
+    0.029625971904353662
+   ],
+   "fail_precision": [
+    0.9269360271113619,
+    0.03136980732817765
+   ],
+   "fail_recall": [
+    0.3276520929285233,
+    0.024201850076349247
+   ],
+   "fail_f1": [
+    0.48394532912833454,
+    0.03052743777603777
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.1986282888857502,
+    0.005382116816513495
+   ],
+   "missed": [
+    417.8,
+    18.79787222001469
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.026881148961634294,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M2": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.013599579714083423,
+    0.002126180411153379
+   ],
+   "f1": [
+    0.914963263585671,
+    0.011829939330684266
+   ],
+   "fail_precision": [
+    0.9410586353837876,
+    0.017210303795264083
+   ],
+   "fail_recall": [
+    0.9557951271437071,
+    0.007801441506657538
+   ],
+   "fail_f1": [
+    0.948328077601378,
+    0.011928138006125744
+   ],
+   "file_detect": [
+    0.47733333333333333,
+    0.05242560867023334
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    452.6,
+    7.337574531137656
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0067449047337819245,
+    "deleted_gap": 0.008000758714923884,
+    "edge_truncation": 0.01795294749469477,
+    "random_dropout": 0.05032793451004536
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.1733333333333333,
+    "length_desync": 0.7133333333333333,
+    "missing_units": 0.5,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M3": {
+   "recall": [
+    0.3317526414177651,
+    0.024687990912202782
+   ],
+   "far": [
+    0.0040850044833567,
+    0.000476338524876179
+   ],
+   "f1": [
+    0.47765729098355686,
+    0.029625971904353662
+   ],
+   "fail_precision": [
+    0.9220225042648493,
+    0.03112594343874914
+   ],
+   "fail_recall": [
+    0.3279928084310787,
+    0.024299222735259307
+   ],
+   "fail_f1": [
+    0.4836299650733249,
+    0.030479054579348866
+   ],
+   "file_detect": [
+    0.45066666666666666,
+    0.05971785513748986
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    460.4,
+    5.535341001239218
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.1986282888857502,
+    0.005382116816513495
+   ],
+   "missed": [
+    417.8,
+    18.79787222001469
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.026881148961634294,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.0,
+    "length_desync": 0.7533333333333333,
+    "missing_units": 0.5,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M1+M2": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.013599579714083423,
+    0.002126180411153379
+   ],
+   "f1": [
+    0.914963263585671,
+    0.011829939330684266
+   ],
+   "fail_precision": [
+    0.9410586353837876,
+    0.017210303795264083
+   ],
+   "fail_recall": [
+    0.9557951271437071,
+    0.007801441506657538
+   ],
+   "fail_f1": [
+    0.948328077601378,
+    0.011928138006125744
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0067449047337819245,
+    "deleted_gap": 0.008000758714923884,
+    "edge_truncation": 0.01795294749469477,
+    "random_dropout": 0.05032793451004536
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M1+M3": {
+   "recall": [
+    0.3317526414177651,
+    0.024687990912202782
+   ],
+   "far": [
+    0.0040850044833567,
+    0.000476338524876179
+   ],
+   "f1": [
+    0.47765729098355686,
+    0.029625971904353662
+   ],
+   "fail_precision": [
+    0.9220225042648493,
+    0.03112594343874914
+   ],
+   "fail_recall": [
+    0.3279928084310787,
+    0.024299222735259307
+   ],
+   "fail_f1": [
+    0.4836299650733249,
+    0.030479054579348866
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.1986282888857502,
+    0.005382116816513495
+   ],
+   "missed": [
+    417.8,
+    18.79787222001469
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.026881148961634294,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M2+M3": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.013599579714083423,
+    0.002126180411153379
+   ],
+   "f1": [
+    0.914963263585671,
+    0.011829939330684266
+   ],
+   "fail_precision": [
+    0.9362323720938577,
+    0.016722336413680382
+   ],
+   "fail_recall": [
+    0.9672697241935946,
+    0.006019223925323705
+   ],
+   "fail_f1": [
+    0.9514626504540589,
+    0.0114017235593121
+   ],
+   "file_detect": [
+    0.48266666666666663,
+    0.05836284967530479
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    452.6,
+    7.337574531137656
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0067449047337819245,
+    "deleted_gap": 0.008000758714923884,
+    "edge_truncation": 0.01795294749469477,
+    "random_dropout": 0.05032793451004536
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.18666666666666665,
+    "length_desync": 0.7266666666666667,
+    "missing_units": 0.5,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "Full (M1+M2+M3)": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.013599579714083423,
+    0.002126180411153379
+   ],
+   "f1": [
+    0.914963263585671,
+    0.011829939330684266
+   ],
+   "fail_precision": [
+    0.9362323720938577,
+    0.016722336413680382
+   ],
+   "fail_recall": [
+    0.9672697241935946,
+    0.006019223925323705
+   ],
+   "fail_f1": [
+    0.9514626504540589,
+    0.0114017235593121
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0067449047337819245,
+    "deleted_gap": 0.008000758714923884,
+    "edge_truncation": 0.01795294749469477,
+    "random_dropout": 0.05032793451004536
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M2 -> bridge across gaps": {
+   "recall": [
+    0.3317526414177651,
+    0.024687990912202782
+   ],
+   "far": [
+    0.0040850044833567,
+    0.000476338524876179
+   ],
+   "f1": [
+    0.47765729098355686,
+    0.029625971904353662
+   ],
+   "fail_precision": [
+    0.9220225042648493,
+    0.03112594343874914
+   ],
+   "fail_recall": [
+    0.3279928084310787,
+    0.024299222735259307
+   ],
+   "fail_f1": [
+    0.4836299650733249,
+    0.030479054579348866
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.1986282888857502,
+    0.005382116816513495
+   ],
+   "missed": [
+    417.8,
+    18.79787222001469
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.026881148961634294,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M2 -> no gap tolerance": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.19522461633295868,
+    0.0015282512343304084
+   ],
+   "f1": [
+    0.4277903969036737,
+    0.009486739977258114
+   ],
+   "fail_precision": [
+    0.9359502322861581,
+    0.01688966922154305
+   ],
+   "fail_recall": [
+    0.9672697241935946,
+    0.006019223925323705
+   ],
+   "fail_f1": [
+    0.9513161649026418,
+    0.011499667733591394
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.003333333333333333,
+    0.006666666666666666
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.999485507388329,
+    "water_gap": 0.0067449047337819245,
+    "deleted_gap": 0.008000758714923884,
+    "edge_truncation": 0.01795294749469477,
+    "random_dropout": 0.05032793451004536
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M2 -> sampling step only": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.014348401993746807,
+    0.0023053204469064255
+   ],
+   "f1": [
+    0.9107469881729164,
+    0.012426368908290512
+   ],
+   "fail_precision": [
+    0.9296758009753885,
+    0.018073944008935465
+   ],
+   "fail_recall": [
+    0.9723907682679483,
+    0.005922391740008005
+   ],
+   "fail_f1": [
+    0.9505086923054072,
+    0.012151250285471251
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.00762253489595788,
+    "deleted_gap": 0.008291626666583342,
+    "edge_truncation": 0.019031972268914444,
+    "random_dropout": 0.052683648361841154
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M3 -> v1 OR rule (pre-upgrade)": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.015096360011636034,
+    0.0024540938437874614
+   ],
+   "f1": [
+    0.9065267195000052,
+    0.013306116402672508
+   ],
+   "fail_precision": [
+    0.8844132047176482,
+    0.018283066458764718
+   ],
+   "fail_recall": [
+    0.9941657138733987,
+    0.00280655820405805
+   ],
+   "fail_f1": [
+    0.9359973169271741,
+    0.010943943300913323
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.008798797956995133,
+    "deleted_gap": 0.008728955769771285,
+    "edge_truncation": 0.020725940850312728,
+    "random_dropout": 0.05407600971331515
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M3 -> center shift only": {
+   "recall": [
+    0.9983934617126344,
+    0.002451735428703291
+   ],
+   "far": [
+    0.013341888307411964,
+    0.002092142930908295
+   ],
+   "f1": [
+    0.9156164320953781,
+    0.01258204271206007
+   ],
+   "fail_precision": [
+    0.9005064820512537,
+    0.018063324482415825
+   ],
+   "fail_recall": [
+    0.9852242009214193,
+    0.0035900494994490317
+   ],
+   "fail_f1": [
+    0.9408877052599198,
+    0.010913065235638083
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.006160397044959486,
+    0.009251296938152371
+   ],
+   "missed": [
+    1.0,
+    1.5491933384829668
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.9886101694915255
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0067449047337819245,
+    "deleted_gap": 0.008000758714923884,
+    "edge_truncation": 0.017643961059676465,
+    "random_dropout": 0.049077562483384615
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "_meta": {
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "band_rows": 88440,
+   "resolvable": 83986,
+   "distorted": 17491
+  }
+ },
+ "held_out": {
+  "Baseline": {
+   "recall": [
+    0.31521157612096984,
+    0.029725132739789634
+   ],
+   "far": [
+    0.004411443589287425,
+    0.0003844389700762437
+   ],
+   "f1": [
+    0.4579404552666585,
+    0.035272214416599446
+   ],
+   "fail_precision": [
+    0.8993494068120934,
+    0.023727516264829718
+   ],
+   "fail_recall": [
+    0.31123695314234956,
+    0.030535198756384635
+   ],
+   "fail_f1": [
+    0.4619830192678872,
+    0.03686224632102736
+   ],
+   "file_detect": [
+    0.39666666666666667,
+    0.043333333333333335
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    463.5,
+    2.5
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.19610476751748293,
+    0.00340574160156501
+   ],
+   "missed": [
+    431.0,
+    17.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.02876534982558085,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.0,
+    "length_desync": 0.6499999999999999,
+    "missing_units": 0.3333333333333333,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M1": {
+   "recall": [
+    0.31521157612096984,
+    0.029725132739789634
+   ],
+   "far": [
+    0.004411443589287425,
+    0.0003844389700762437
+   ],
+   "f1": [
+    0.4579404552666585,
+    0.035272214416599446
+   ],
+   "fail_precision": [
+    0.8993494068120934,
+    0.023727516264829718
+   ],
+   "fail_recall": [
+    0.31123695314234956,
+    0.030535198756384635
+   ],
+   "fail_f1": [
+    0.4619830192678872,
+    0.03686224632102736
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.19610476751748293,
+    0.00340574160156501
+   ],
+   "missed": [
+    431.0,
+    17.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.02876534982558085,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M2": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.012961724558708438,
+    0.0023172047318281014
+   ],
+   "f1": [
+    0.9198680604296041,
+    0.012473947005340047
+   ],
+   "fail_precision": [
+    0.941861936050362,
+    0.01029117399748486
+   ],
+   "fail_recall": [
+    0.9499689600872145,
+    0.0021841499606322645
+   ],
+   "fail_f1": [
+    0.9458804765925509,
+    0.0062726334552959395
+   ],
+   "file_detect": [
+    0.43,
+    0.03666666666666668
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    454.5,
+    3.5
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.006962693807564441,
+    "edge_truncation": 0.019175234831175426,
+    "random_dropout": 0.04757215081865025
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.18333333333333335,
+    "length_desync": 0.6333333333333333,
+    "missing_units": 0.3333333333333333,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M3": {
+   "recall": [
+    0.31521157612096984,
+    0.029725132739789634
+   ],
+   "far": [
+    0.004411443589287425,
+    0.0003844389700762437
+   ],
+   "f1": [
+    0.4579404552666585,
+    0.035272214416599446
+   ],
+   "fail_precision": [
+    0.895218032441542,
+    0.023930903728670738
+   ],
+   "fail_recall": [
+    0.31123695314234956,
+    0.030535198756384635
+   ],
+   "fail_f1": [
+    0.46143892879652393,
+    0.036830967397247644
+   ],
+   "file_detect": [
+    0.39666666666666667,
+    0.043333333333333335
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    463.5,
+    2.5
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.19610476751748293,
+    0.00340574160156501
+   ],
+   "missed": [
+    431.0,
+    17.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.02876534982558085,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.0,
+    "length_desync": 0.6499999999999999,
+    "missing_units": 0.3333333333333333,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M1+M2": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.012961724558708438,
+    0.0023172047318281014
+   ],
+   "f1": [
+    0.9198680604296041,
+    0.012473947005340047
+   ],
+   "fail_precision": [
+    0.941861936050362,
+    0.01029117399748486
+   ],
+   "fail_recall": [
+    0.9499689600872145,
+    0.0021841499606322645
+   ],
+   "fail_f1": [
+    0.9458804765925509,
+    0.0062726334552959395
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.006962693807564441,
+    "edge_truncation": 0.019175234831175426,
+    "random_dropout": 0.04757215081865025
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M1+M3": {
+   "recall": [
+    0.31521157612096984,
+    0.029725132739789634
+   ],
+   "far": [
+    0.004411443589287425,
+    0.0003844389700762437
+   ],
+   "f1": [
+    0.4579404552666585,
+    0.035272214416599446
+   ],
+   "fail_precision": [
+    0.895218032441542,
+    0.023930903728670738
+   ],
+   "fail_recall": [
+    0.31123695314234956,
+    0.030535198756384635
+   ],
+   "fail_f1": [
+    0.46143892879652393,
+    0.036830967397247644
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.19610476751748293,
+    0.00340574160156501
+   ],
+   "missed": [
+    431.0,
+    17.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.02876534982558085,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "+M2+M3": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.012961724558708438,
+    0.0023172047318281014
+   ],
+   "f1": [
+    0.9198680604296041,
+    0.012473947005340047
+   ],
+   "fail_precision": [
+    0.9369348833675253,
+    0.010105615074842311
+   ],
+   "fail_recall": [
+    0.965861143076333,
+    0.003835826620636751
+   ],
+   "fail_f1": [
+    0.9511671047286219,
+    0.007067725846634232
+   ],
+   "file_detect": [
+    0.43,
+    0.03666666666666668
+   ],
+   "root_cause": [
+    0.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    454.5,
+    3.5
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.006962693807564441,
+    "edge_truncation": 0.019175234831175426,
+    "random_dropout": 0.04757215081865025
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 0.18333333333333335,
+    "length_desync": 0.6333333333333333,
+    "missing_units": 0.3333333333333333,
+    "order_inversion": 0.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "Full (M1+M2+M3)": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.012961724558708438,
+    0.0023172047318281014
+   ],
+   "f1": [
+    0.9198680604296041,
+    0.012473947005340047
+   ],
+   "fail_precision": [
+    0.9369348833675253,
+    0.010105615074842311
+   ],
+   "fail_recall": [
+    0.965861143076333,
+    0.003835826620636751
+   ],
+   "fail_f1": [
+    0.9511671047286219,
+    0.007067725846634232
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.006962693807564441,
+    "edge_truncation": 0.019175234831175426,
+    "random_dropout": 0.04757215081865025
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M2 -> bridge across gaps": {
+   "recall": [
+    0.31521157612096984,
+    0.029725132739789634
+   ],
+   "far": [
+    0.004411443589287425,
+    0.0003844389700762437
+   ],
+   "f1": [
+    0.4579404552666585,
+    0.035272214416599446
+   ],
+   "fail_precision": [
+    0.895218032441542,
+    0.023930903728670738
+   ],
+   "fail_recall": [
+    0.31123695314234956,
+    0.030535198756384635
+   ],
+   "fail_f1": [
+    0.46143892879652393,
+    0.036830967397247644
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.19610476751748293,
+    0.00340574160156501
+   ],
+   "missed": [
+    431.0,
+    17.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.0,
+    "deleted_gap": 0.0,
+    "edge_truncation": 0.02876534982558085,
+    "random_dropout": 0.0
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M2 -> no gap tolerance": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.19603848654086764,
+    0.0008109745511612476
+   ],
+   "f1": [
+    0.4305001766693972,
+    0.0014888868986137338
+   ],
+   "fail_precision": [
+    0.9362295338482767,
+    0.010810964594090977
+   ],
+   "fail_recall": [
+    0.965861143076333,
+    0.003835826620636751
+   ],
+   "fail_f1": [
+    0.9508008908500796,
+    0.0074339397251765305
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.008333333333333333,
+    0.008333333333333333
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 1.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.006962693807564441,
+    "edge_truncation": 0.019175234831175426,
+    "random_dropout": 0.04757215081865025
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M2 -> sampling step only": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.013668701015238365,
+    0.0024393174616063606
+   ],
+   "f1": [
+    0.915873015873016,
+    0.01301587301587298
+   ],
+   "fail_precision": [
+    0.928800733248586,
+    0.011383315831168583
+   ],
+   "fail_recall": [
+    0.9722218016271981,
+    0.005449649728463846
+   ],
+   "fail_f1": [
+    0.9500048791007034,
+    0.008556496974355177
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.007331697497601342,
+    "edge_truncation": 0.02070345923481237,
+    "random_dropout": 0.05007293638567637
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M3 -> v1 OR rule (pre-upgrade)": {
+   "recall": [
+    1.0,
+    0.0
+   ],
+   "far": [
+    0.014434163844443456,
+    0.0025029438187094515
+   ],
+   "f1": [
+    0.9115720386688555,
+    0.013206722393091452
+   ],
+   "fail_precision": [
+    0.8873991809899653,
+    0.008016291789404328
+   ],
+   "fail_recall": [
+    0.99444940746573,
+    0.00236079987079324
+   ],
+   "fail_f1": [
+    0.9378691169250192,
+    0.005527109490075066
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.0,
+    0.0
+   ],
+   "missed": [
+    0.0,
+    0.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 1.0
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.008102611952429565,
+    "deleted_gap": 0.007695863557324576,
+    "edge_truncation": 0.021855871484584358,
+    "random_dropout": 0.051860963577791575
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "M3 -> center shift only": {
+   "recall": [
+    0.9968354430379747,
+    0.0031645569620253333
+   ],
+   "far": [
+    0.012727044784518068,
+    0.0024334431936887313
+   ],
+   "f1": [
+    0.9196626824774413,
+    0.014763547030755442
+   ],
+   "fail_precision": [
+    0.8975238047571977,
+    0.006406326247169081
+   ],
+   "fail_recall": [
+    0.9873039185997214,
+    0.003126703409847942
+   ],
+   "fail_f1": [
+    0.9402719126583582,
+    0.004933566793696609
+   ],
+   "file_detect": [
+    1.0,
+    0.0
+   ],
+   "root_cause": [
+    1.0,
+    0.0
+   ],
+   "silent_hdr_bands": [
+    0.0,
+    0.0
+   ],
+   "clean_file_far": [
+    0.0,
+    0.0
+   ],
+   "missed_err_max": [
+    0.003468124231157614,
+    0.003468124231157614
+   ],
+   "missed": [
+    2.0,
+    2.0
+   ],
+   "per_fault_recall": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 1.0,
+    "deleted_gap": 1.0,
+    "edge_truncation": 1.0,
+    "random_dropout": 0.98
+   },
+   "per_fault_far": {
+    "healthy": 0.0,
+    "narrow_fwhm": 0.0,
+    "water_gap": 0.006629040333435202,
+    "deleted_gap": 0.006962693807564441,
+    "edge_truncation": 0.019175234831175426,
+    "random_dropout": 0.046144590317215795
+   },
+   "per_header_detect": {
+    "duplicate_wavelength": 1.0,
+    "length_desync": 1.0,
+    "missing_units": 1.0,
+    "order_inversion": 1.0,
+    "unit_mismatch": 1.0
+   }
+  },
+  "_meta": {
+   "seeds": [
+    3,
+    4
+   ],
+   "band_rows": 35376,
+   "resolvable": 33407,
+   "distorted": 6470
+  }
+ }
+}
