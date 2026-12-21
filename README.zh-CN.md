@@ -1,34 +1,40 @@
-# banddoctor
+# banddoctor · 光谱重采样前审计
 
-**高光谱波段与光谱响应函数（SRF）覆盖度重采样前审计工具。**
+**在重采样前发现波长单位、坏波段与目标响应覆盖缺口。**
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [实验报告](docs/experiment_report.md) · [静态网页演示](space/index.html)
+[![CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
+[![Runtime](https://img.shields.io/badge/Runtime-stdlib-only-0A7E8C)](pyproject.toml)
 
-高光谱数据重采样到多光谱或目标传感器波段时，元数据中的波长单位错标、波段数与数组长度失步、双探测器拼接序反转、水汽吸收带删除或谱段边缘截断，都会在常规插值流程（如 `np.interp`）中被静默外推或跨缺口线性桥接，输出外观正常但辐射严重失真的反射率。
+[English](README.md) · **简体中文**
 
-`banddoctor` 在执行重采样**之前**，对源元数据（ENVI `.hdr`、`.csv`、`.json` 或命令行列表）与目标传感器 SRF 进行精确审计：
+[实验报告](docs/experiment_report.md) · [网页演示](space/index.html)
 
-- **零第三方运行时依赖：** 仅依赖 Python `>= 3.10` 标准库（`dependencies = []`），单次审计耗时 **65.9 µs**（较冻结数值求积基线提速 **142.3×**）。
-- **解析闭合 SRF 积分：** 基于分段线性 SRF 缓存前缀矩直接求精确解析积分，相对有理数精确参考值（`fractions.Fraction`）的最大覆盖率误差降至 **$1.11 \times 10^{-15}$**。
-- **覆盖故障与头文件故障全检出：** 在 5 个随机种子（330 个算例、88,440 行波段样本）上实现 **100.0%** 失真波段召回率、**100.0%** 头文件缺陷文件检出率、**100.0%** 根因诊断准确率、**0** 个静默失真头文件缺陷波段，以及留出集 **93.7%** FAIL 精确率（**95.1%** FAIL F1）。
-- **子集单调的缺口感知有效支撑：** 成对缺口填补规则保证将任意源波段标为坏波段绝不会增大有效支撑区间或目标波段覆盖率。
-- **零构建纯静态网页端：** `space/` 目录提供同构 JavaScript 引擎（`space/engine.js`），通过 Node.js 自动化测试验证与 Python 引擎逐项等价。
+元数据中的错标单位、删除水汽吸收带和边缘截断可能被常规插值静默掩盖。banddoctor 验证源波段元数据、解析计算目标光谱响应函数（SRF）的覆盖及中心偏移，输出文本、JSON、SVG，不修改原始数据。
 
-![Sentinel-2A MSI 审计诊断与留出集 M3 决策平面](assets/figures/fig1_diagnostic_mechanism.png)
+## 安装与快速验证
 
-## 安装
+~~~bash
+git clone https://github.com/llwwx/banddoctor.git
+cd banddoctor
+python -m pip install .
+~~~
+~~~bash
+banddoctor audit examples/healthy/full_range_nm.hdr --sensor sentinel2a
+banddoctor audit examples/broken/water_gap_edge_truncation.hdr --sensor sentinel2a
+~~~
 
-```bash
-pip install -e .
-```
+~~~text
+summary: 13 PASS, 0 WARN, 0 FAIL -> PASS
+summary: 10 PASS, 1 WARN, 2 FAIL -> FAIL
+~~~
 
-安装开发、基准测试与出版级绘图依赖：
+实际运行结果如上。第二个命令故意返回退出码 1，定位覆盖不足的 B1 与 B10。
 
-```bash
-pip install -e ".[dev]"
-```
+![SRF coverage diagnostic](assets/figures/fig1_diagnostic_mechanism.png)
 
-## 快速开始
+## CLI 与 Python 接口
 
 对 ENVI 头文件、CSV 或 JSON 元数据执行针对内置目标传感器（`sentinel2a`、`sentinel2b`、`landsat8`、`landsat9`、`enmap`）的审计：
 
@@ -136,6 +142,13 @@ python scripts/sync_space.py             # 同步 sensors.json 与 examples 至 
 python scripts/make_figures.py           # 导出 800 dpi PNG 与矢量 EPS 至 assets/figures/
 ```
 
-## 许可证
 
-MIT — 见 [LICENSE](LICENSE)。
+## 边界与排查
+
+审计依据元数据支持的 SRF 覆盖，不是地物反射率或传感器定标验证；合成实验结果仅适用于报告记录的扰动与种子。单位缺失时须核实并显式声明；阈值必须满足 0 ≤ fail ≤ pass ≤ 1，SVG 写入失败返回 2。
+
+## 贡献
+
+反馈问题时附最小头文件或 SRF。安装开发依赖 `python -m pip install ".[dev]"`，执行上节测试；核心修改同步 Python 与 JS 等价测试。
+
+[提交问题](https://github.com/llwwx/banddoctor/issues) · [MIT 许可证](LICENSE)

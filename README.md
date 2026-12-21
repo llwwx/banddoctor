@@ -1,36 +1,40 @@
 # banddoctor
 
+**Catch spectral coverage failures before resampling hyperspectral data.**
+
 [![CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
+[![Runtime](https://img.shields.io/badge/Runtime-stdlib-only-0A7E8C)](pyproject.toml)
 
-**Pre-flight hyperspectral band & SRF coverage auditor.**
+**English** · [简体中文](README.zh-CN.md)
 
-[English](README.md) · [简体中文](README.zh-CN.md) · [Experiment Report](docs/experiment_report.md) · [Static Demo](space/index.html)
+[Experiment report](docs/experiment_report.md) · [Browser demo](space/index.html)
 
-Spectral resampling silently fails when input metadata carries wrong wavelength units, desynchronised band counts, detector-junction order inversions, deleted water-vapour windows, or edge truncation. Standard interpolation (`np.interp`) flat-extrapolates edges and linearly bridges deleted windows, producing plausible-looking reflectance with large radiometric error.
+Wrong wavelength units, deleted absorption windows and truncated spectral edges can silently corrupt interpolation. Audit ENVI/CSV/JSON metadata and target spectral response functions (SRFs) before resampling. Generate deterministic text, JSON and standalone SVG without altering source data.
 
-`banddoctor` audits hyperspectral metadata (ENVI `.hdr`, `.csv`, `.json`, or CLI lists) against target sensor Spectral Response Functions (SRFs) **before** resampling:
+## Install and verify
 
-- **Zero runtime dependencies:** pure Python `>= 3.10` standard library (`dependencies = []`), running an audit in **65.9 µs** (**142.3×** faster than the frozen quadrature baseline).
-- **Exact closed-form SRF integration:** prefix moments over piecewise-linear SRFs match exact rational arithmetic (`fractions.Fraction`) to **$1.11 \times 10^{-15}$** max coverage error.
-- **100% detection across coverage and metadata faults:** across 5 seeds (330 cases, 88,440 band rows), `banddoctor` achieves **100.0%** distorted-band recall, **100.0%** header-defect file detection, **100.0%** root-cause diagnosis, **0** silently distorted header-defect bands, and **93.7%** held-out FAIL precision (**95.1%** FAIL F1).
-- **Monotone gap-aware support:** pairwise gap-filling guarantees that flagging a source band bad never increases valid support or target coverage.
-- **Zero-build static browser demo:** `space/` runs an exact JavaScript port (`space/engine.js`) verified against Python via Node.js with zero mismatches.
+~~~bash
+git clone https://github.com/llwwx/banddoctor.git
+cd banddoctor
+python -m pip install .
+~~~
+~~~bash
+banddoctor audit examples/healthy/full_range_nm.hdr --sensor sentinel2a
+banddoctor audit examples/broken/water_gap_edge_truncation.hdr --sensor sentinel2a
+~~~
 
-![Sentinel-2A MSI diagnostic audit and held-out M3 decision plane](assets/figures/fig1_diagnostic_mechanism.png)
+~~~text
+summary: 13 PASS, 0 WARN, 0 FAIL -> PASS
+summary: 10 PASS, 1 WARN, 2 FAIL -> FAIL
+~~~
 
-## Installation
+Actual summary lines above. The second command intentionally returns exit code 1, identifying under-covered B1 and B10.
 
-```bash
-pip install -e .
-```
+![SRF coverage diagnostic](assets/figures/fig1_diagnostic_mechanism.png)
 
-For development, benchmarks, and figure generation:
-
-```bash
-pip install -e ".[dev]"
-```
-
-## Quickstart
+## CLI and Python API
 
 Audit an ENVI header, CSV, or JSON metadata file against a built-in target sensor (`sentinel2a`, `sentinel2b`, `landsat8`, `landsat9`, `enmap`):
 
@@ -138,6 +142,13 @@ python scripts/sync_space.py             # sync sensors.json + examples into spa
 python scripts/make_figures.py           # export 800 dpi PNG + vector EPS to assets/figures/
 ```
 
-## License
 
-MIT — see [LICENSE](LICENSE).
+## Scope & troubleshooting
+
+Metadata-supported SRF coverage is not ground-truth reflectance or sensor calibration. The synthetic evidence below applies to the perturbations and seeds in the experiment report. Explicitly declare confirmed units; thresholds must satisfy 0 ≤ fail ≤ pass ≤ 1. SVG write errors return 2.
+
+## Contributing
+
+Include a minimal header or custom SRF when reporting a surprising decision. Install `python -m pip install ".[dev]"` before running the tests above; preserve Python/JS parity for core changes.
+
+[Report an issue](https://github.com/llwwx/banddoctor/issues) · [MIT License](LICENSE)
