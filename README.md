@@ -1,5 +1,7 @@
 # banddoctor
 
+[![CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml)
+
 **Pre-flight hyperspectral band & SRF coverage auditor.**
 
 [English](README.md) · [简体中文](README.zh-CN.md) · [Experiment Report](docs/experiment_report.md) · [Static Demo](space/index.html)

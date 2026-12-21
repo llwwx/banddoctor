@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,17 +8,17 @@ version = "0.2.0"
 description = "Pre-flight hyperspectral band & SRF coverage auditor"
 readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 keywords = ["hyperspectral", "remote sensing", "spectral response function", "ENVI", "resampling"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
   "Topic :: Scientific/Engineering :: GIS",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest", "hypothesis", "ruff", "numpy", "matplotlib", "psutil"]
+dev = ["pytest", "hypothesis", "ruff", "numpy", "matplotlib", "psutil", "tomli>=2; python_version < '3.11'"]
 
 [project.scripts]
 banddoctor = "banddoctor.cli:main"
