@@ -61,3 +61,23 @@ def test_sensors_listing(capsys):
     out = capsys.readouterr().out
     for k in ("sentinel2a", "sentinel2b", "landsat8", "landsat9", "enmap"):
         assert k in out
+
+
+@pytest.mark.parametrize("thresholds", [
+    ["--fail-coverage", "0.9", "--pass-coverage", "0.8"],
+    ["--pass-coverage", "nan"],
+    ["--fail-coverage", "-0.1"],
+    ["--pass-coverage", "1.1"],
+])
+def test_invalid_thresholds_rejected(thresholds, capsys):
+    assert main(["audit", str(EX / "healthy/full_range_nm.hdr"), *thresholds]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "coverage thresholds" in captured.err
+
+
+def test_svg_write_error_is_usage_error(tmp_path, capsys):
+    assert main(["audit", str(EX / "healthy/full_range_nm.hdr"), "--svg", str(tmp_path)]) == 2
+    captured = capsys.readouterr()
+    assert not captured.out
+    assert "cannot write SVG" in captured.err

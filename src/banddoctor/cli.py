@@ -60,15 +60,21 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{k:<12} {name:<18} {len(bands)} bands")
         return EXIT_OK
     try:
+        if not 0 <= ns.fail_coverage <= ns.pass_coverage <= 1:
+            raise ValueError("coverage thresholds must satisfy 0 <= fail <= pass <= 1")
         meta, issues = _source(ns)
         name, bands = load_srf_file(ns.srf, ns.srf_units) if ns.srf else load_sensor(ns.sensor)
     except (ParseError, OSError, KeyError, ValueError) as e:
         print(f"banddoctor: error: {e}", file=sys.stderr)
         return EXIT_USAGE
     rep = audit(meta, name, bands, AuditConfig(ns.pass_coverage, ns.fail_coverage), issues)
-    print(render_json(rep) if ns.json else render_text(rep))
     if ns.svg:
-        ns.svg.write_text(render_svg(rep, bands), encoding="utf-8")
+        try:
+            ns.svg.write_text(render_svg(rep, bands), encoding="utf-8")
+        except OSError as e:
+            print(f"banddoctor: error: cannot write SVG: {e}", file=sys.stderr)
+            return EXIT_USAGE
+    print(render_json(rep) if ns.json else render_text(rep))
     return EXIT_FAIL if rep.verdict == FAIL else EXIT_OK
 
 
