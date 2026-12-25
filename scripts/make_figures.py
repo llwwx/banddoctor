@@ -54,8 +54,14 @@ def make_fig1() -> tuple[Path, Path]:
 
     # Source-band tick strip cleanly above band labels
     for c, ok in rep.source:
-        ax1.plot([c, c], [1.18, 1.24], color=PALETTE["valid"] if ok else PALETTE["FAIL"],
-                 lw=0.45 if ok else 0.75, clip_on=False, zorder=3)
+        ax1.plot(
+            [c, c],
+            [1.18, 1.24],
+            color=PALETTE["valid"] if ok else PALETTE["FAIL"],
+            lw=0.45 if ok else 0.75,
+            clip_on=False,
+            zorder=3,
+        )
     ax1.text(lo - 15, 1.21, "Source", ha="right", va="center", fontsize=6.4, color=PALETTE["muted"])
 
     # Valid support bar at bottom
@@ -65,9 +71,19 @@ def make_fig1() -> tuple[Path, Path]:
     tint_map = {"PASS": PALETTE["PASS_tint"], "WARN": PALETTE["WARN_tint"], "FAIL": PALETTE["FAIL_tint"]}
     # Two-tier label heights strictly above y=1.0 so zero labels cross any curve or each other
     y_lbl = {
-        "B1": 1.02, "B2": 1.09, "B3": 1.02, "B4": 1.02,
-        "B5": 1.09, "B6": 1.02, "B7": 1.09, "B8": 1.02, "B8A": 1.09,
-        "B9": 1.02, "B10": 1.02, "B11": 1.02, "B12": 1.02,
+        "B1": 1.02,
+        "B2": 1.09,
+        "B3": 1.02,
+        "B4": 1.02,
+        "B5": 1.09,
+        "B6": 1.02,
+        "B7": 1.09,
+        "B8": 1.02,
+        "B8A": 1.09,
+        "B9": 1.02,
+        "B10": 1.02,
+        "B11": 1.02,
+        "B12": 1.02,
     }
     x_nudge = {"B1": -14, "B2": 8, "B5": -10, "B6": 4, "B7": 0, "B8": -4, "B8A": 22, "B9": 14}
     for b in bands:
@@ -76,23 +92,53 @@ def make_fig1() -> tuple[Path, Path]:
         ax1.fill_between(b.wavelength, 0.0, b.response, color=tint_map[v], zorder=1)
         ax1.plot(b.wavelength, b.response, color=c, lw=1.0, zorder=2)
         pk = b.wavelength[int(np.argmax(b.response))]
-        ax1.text(pk + x_nudge.get(b.name, 0), y_lbl[b.name], b.name, ha="center", va="bottom",
-                 fontsize=6.0, fontweight="bold" if v != "PASS" else "normal", color=c, zorder=4)
+        ax1.text(
+            pk + x_nudge.get(b.name, 0),
+            y_lbl[b.name],
+            b.name,
+            ha="center",
+            va="bottom",
+            fontsize=6.0,
+            fontweight="bold" if v != "PASS" else "normal",
+            color=c,
+            zorder=4,
+        )
 
     # Crisp diagnostic callouts placed in clear open regions
     b1, b12 = by_name["B1"], by_name["B12"]
-    ax1.annotate(f"B1 FAIL\n{b1.coverage:.0%} cov, {b1.shift:+.1f} nm",
-                 xy=(443, 0.48), xytext=(510, 0.44), fontsize=6.2, color=PALETTE["FAIL"], fontweight="bold",
-                 arrowprops=dict(arrowstyle="-", color=PALETTE["FAIL"], lw=0.65),
-                 bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=PALETTE["FAIL"], lw=0.6), zorder=5)
-    ax1.annotate("B10 FAIL\n0% cov (H$_2$O gap)",
-                 xy=(1365, 0.62), xytext=(980, 0.62), fontsize=6.2, color=PALETTE["FAIL"], fontweight="bold",
-                 arrowprops=dict(arrowstyle="-", color=PALETTE["FAIL"], lw=0.65),
-                 bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=PALETTE["FAIL"], lw=0.6), zorder=5)
-    ax1.annotate(f"B12 WARN\n{b12.coverage:.0%} cov, {b12.shift:+.1f} nm",
-                 xy=(2120, 0.48), xytext=(1710, 0.34), fontsize=6.2, color="#9C650A", fontweight="bold",
-                 arrowprops=dict(arrowstyle="-", color=PALETTE["WARN"], lw=0.65),
-                 bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=PALETTE["WARN"], lw=0.6), zorder=5)
+    ax1.annotate(
+        f"B1 FAIL\n{b1.coverage:.0%} cov, {b1.shift:+.1f} nm",
+        xy=(443, 0.48),
+        xytext=(510, 0.44),
+        fontsize=6.2,
+        color=PALETTE["FAIL"],
+        fontweight="bold",
+        arrowprops=dict(arrowstyle="-", color=PALETTE["FAIL"], lw=0.65),
+        bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=PALETTE["FAIL"], lw=0.6),
+        zorder=5,
+    )
+    ax1.annotate(
+        "B10 FAIL\n0% cov (H$_2$O gap)",
+        xy=(1365, 0.62),
+        xytext=(980, 0.62),
+        fontsize=6.2,
+        color=PALETTE["FAIL"],
+        fontweight="bold",
+        arrowprops=dict(arrowstyle="-", color=PALETTE["FAIL"], lw=0.65),
+        bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=PALETTE["FAIL"], lw=0.6),
+        zorder=5,
+    )
+    ax1.annotate(
+        f"B12 WARN\n{b12.coverage:.0%} cov, {b12.shift:+.1f} nm",
+        xy=(2120, 0.48),
+        xytext=(1710, 0.34),
+        fontsize=6.2,
+        color="#9C650A",
+        fontweight="bold",
+        arrowprops=dict(arrowstyle="-", color=PALETTE["WARN"], lw=0.65),
+        bbox=dict(boxstyle="round,pad=0.22", fc="#FFFFFF", ec=PALETTE["WARN"], lw=0.6),
+        zorder=5,
+    )
 
     ax1.set_xlim(lo, hi)
     ax1.set_ylim(-0.105, 1.28)
@@ -107,8 +153,15 @@ def make_fig1() -> tuple[Path, Path]:
         Patch(fc=PALETTE["support"], label="Valid support"),
         Patch(fc=PALETTE["gap"], ec="#D9C0B6", lw=0.5, label="No valid input"),
     ]
-    ax1.legend(handles=handles1, loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=5,
-               handlelength=1.0, columnspacing=0.85, handletextpad=0.35)
+    ax1.legend(
+        handles=handles1,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.19),
+        ncol=5,
+        handlelength=1.0,
+        columnspacing=0.85,
+        handletextpad=0.35,
+    )
     panel_label(ax1, "a", x=-0.12, y=1.05)
 
     # Panel b: Empirical M3 decision plane on held-out seeds 3-4 (coverage-fault partial bands)
@@ -146,21 +199,54 @@ def make_fig1() -> tuple[Path, Path]:
     ax2.axvline(98, color=PALETTE["PASS"], ls="--", lw=0.85, zorder=2)
     ax2.plot([60, 98], [20, 20], color=PALETTE["FAIL"], ls="--", lw=0.85, zorder=2)
 
-    ax2.scatter(cov_ok, sh_ok, s=11, c=PALETTE["PASS"], edgecolors="#FFFFFF", linewidths=0.25,
-                label="Undistorted (P95 $\\leq$ 0.005)", zorder=3)
-    ax2.scatter(cov_bad, sh_bad, s=12, c=PALETTE["FAIL"], marker="^", edgecolors="#FFFFFF", linewidths=0.25,
-                label="Distorted (P95 $>$ 0.005)", zorder=4)
+    ax2.scatter(
+        cov_ok,
+        sh_ok,
+        s=11,
+        c=PALETTE["PASS"],
+        edgecolors="#FFFFFF",
+        linewidths=0.25,
+        label="Undistorted (P95 $\\leq$ 0.005)",
+        zorder=3,
+    )
+    ax2.scatter(
+        cov_bad,
+        sh_bad,
+        s=12,
+        c=PALETTE["FAIL"],
+        marker="^",
+        edgecolors="#FFFFFF",
+        linewidths=0.25,
+        label="Distorted (P95 $>$ 0.005)",
+        zorder=4,
+    )
 
     # Region labels placed strictly in empty zones with zero point overlap
-    ax2.text(24, 15, "FAIL\n(cov < 60%)", ha="center", va="center",
-             fontsize=6.8, fontweight="bold", color=PALETTE["FAIL"])
-    ax2.text(79, 48, "FAIL\n(|shift|/w > 20%)", ha="center", va="center",
-             fontsize=6.6, fontweight="bold", color=PALETTE["FAIL"])
+    ax2.text(
+        24, 15, "FAIL\n(cov < 60%)", ha="center", va="center", fontsize=6.8, fontweight="bold", color=PALETTE["FAIL"]
+    )
+    ax2.text(
+        79,
+        48,
+        "FAIL\n(|shift|/w > 20%)",
+        ha="center",
+        va="center",
+        fontsize=6.6,
+        fontweight="bold",
+        color=PALETTE["FAIL"],
+    )
     ax2.text(75.0, 5.5, "WARN", ha="center", va="center", fontsize=6.7, fontweight="bold", color="#9C650A")
-    ax2.text(101.2, 42, "PASS", ha="center", va="center", rotation=90,
-             fontsize=6.4, fontweight="bold", color=PALETTE["PASS"])
-    ax2.text(2.5, 2.5, f"100% cov: {full_pass_ok:,} clean, {full_pass_bad} distorted",
-             fontsize=5.7, color=PALETTE["muted"], bbox=dict(boxstyle="round,pad=0.15", fc="#FFFFFF", ec="none"))
+    ax2.text(
+        101.2, 42, "PASS", ha="center", va="center", rotation=90, fontsize=6.4, fontweight="bold", color=PALETTE["PASS"]
+    )
+    ax2.text(
+        2.5,
+        2.5,
+        f"100% cov: {full_pass_ok:,} clean, {full_pass_bad} distorted",
+        fontsize=5.7,
+        color=PALETTE["muted"],
+        bbox=dict(boxstyle="round,pad=0.15", fc="#FFFFFF", ec="none"),
+    )
 
     ax2.set_xlim(0, 104.5)
     ax2.set_xticks([0, 20, 40, 60, 80, 100])
@@ -168,8 +254,9 @@ def make_fig1() -> tuple[Path, Path]:
     ax2.set_xlabel("SRF coverage (%)")
     ax2.set_ylabel("Relative center shift |shift| / width (%)")
     ax2.set_title("Held-out M3 decision plane (seeds 3–4)", pad=10)
-    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=2,
-               handletextpad=0.3, columnspacing=0.8, markerscale=1.15)
+    ax2.legend(
+        loc="upper center", bbox_to_anchor=(0.5, -0.19), ncol=2, handletextpad=0.3, columnspacing=0.8, markerscale=1.15
+    )
     panel_label(ax2, "b", x=-0.16, y=1.05)
 
     return save_figure(fig, OUT_DIR, "fig1_diagnostic_mechanism")
@@ -197,12 +284,22 @@ def make_fig2() -> tuple[Path, Path]:
         means = [all_s[k][mkey][0] * 100.0 for k in fact_keys]
         sds = [all_s[k][mkey][1] * 100.0 for k in fact_keys]
         ax1.barh(y + offset, means, height=h * 0.92, color=col, label=label, zorder=3)
-        ax1.errorbar(means, y + offset, xerr=sds, fmt="none", ecolor=PALETTE["ink"],
-                     elinewidth=0.6, capsize=1.5, zorder=4)
+        ax1.errorbar(
+            means, y + offset, xerr=sds, fmt="none", ecolor=PALETTE["ink"], elinewidth=0.6, capsize=1.5, zorder=4
+        )
 
     for offset in (-h, 0.0, h):
-        ax1.text(97.5, 7 + offset, "100%", va="center", ha="right", fontsize=5.8,
-                 fontweight="bold", color="#FFFFFF", zorder=5)
+        ax1.text(
+            97.5,
+            7 + offset,
+            "100%",
+            va="center",
+            ha="right",
+            fontsize=5.8,
+            fontweight="bold",
+            color="#FFFFFF",
+            zorder=5,
+        )
 
     ax1.set_yticks(y)
     ax1.set_yticklabels(fact_keys)
@@ -235,21 +332,46 @@ def make_fig2() -> tuple[Path, Path]:
         means = [held[k][mkey][0] * 100.0 for k, _ in rep_pairs]
         sds = [held[k][mkey][1] * 100.0 for k, _ in rep_pairs]
         ax2.barh(y2 + offset, means, height=h2 * 0.92, color=col, label=label, zorder=3)
-        ax2.errorbar(means, y2 + offset, xerr=sds, fmt="none", ecolor=PALETTE["ink"],
-                     elinewidth=0.6, capsize=1.5, zorder=4)
+        ax2.errorbar(
+            means, y2 + offset, xerr=sds, fmt="none", ecolor=PALETTE["ink"], elinewidth=0.6, capsize=1.5, zorder=4
+        )
 
-    ax2.text(held["M2 -> bridge across gaps"]["recall"][0] * 100 + 4.5, 1 - h2,
-             f'{held["M2 -> bridge across gaps"]["recall"][0] * 100:.1f}%',
-             va="center", fontsize=6.3, color=PALETTE["FAIL"], fontweight="bold")
-    ax2.text(held["M2 -> no gap tolerance"]["far"][0] * 100 + 2.0, 2 + h2,
-             f'{held["M2 -> no gap tolerance"]["far"][0] * 100:.1f}% FAR',
-             va="center", fontsize=6.3, color=PALETTE["FAIL"], fontweight="bold")
-    ax2.text(held["Full (M1+M2+M3)"]["fail_precision"][0] * 100 + 2.5, 0,
-             f'{held["Full (M1+M2+M3)"]["fail_precision"][0] * 100:.1f}%',
-             va="center", fontsize=6.3, color=PALETTE["PASS"], fontweight="bold")
-    ax2.text(held["M3 -> v1 OR rule (pre-upgrade)"]["fail_precision"][0] * 100 + 2.5, 4,
-             f'{held["M3 -> v1 OR rule (pre-upgrade)"]["fail_precision"][0] * 100:.1f}%',
-             va="center", fontsize=6.3, color=PALETTE["muted"], fontweight="bold")
+    ax2.text(
+        held["M2 -> bridge across gaps"]["recall"][0] * 100 + 4.5,
+        1 - h2,
+        f"{held['M2 -> bridge across gaps']['recall'][0] * 100:.1f}%",
+        va="center",
+        fontsize=6.3,
+        color=PALETTE["FAIL"],
+        fontweight="bold",
+    )
+    ax2.text(
+        held["M2 -> no gap tolerance"]["far"][0] * 100 + 2.0,
+        2 + h2,
+        f"{held['M2 -> no gap tolerance']['far'][0] * 100:.1f}% FAR",
+        va="center",
+        fontsize=6.3,
+        color=PALETTE["FAIL"],
+        fontweight="bold",
+    )
+    ax2.text(
+        held["Full (M1+M2+M3)"]["fail_precision"][0] * 100 + 2.5,
+        0,
+        f"{held['Full (M1+M2+M3)']['fail_precision'][0] * 100:.1f}%",
+        va="center",
+        fontsize=6.3,
+        color=PALETTE["PASS"],
+        fontweight="bold",
+    )
+    ax2.text(
+        held["M3 -> v1 OR rule (pre-upgrade)"]["fail_precision"][0] * 100 + 2.5,
+        4,
+        f"{held['M3 -> v1 OR rule (pre-upgrade)']['fail_precision'][0] * 100:.1f}%",
+        va="center",
+        fontsize=6.3,
+        color=PALETTE["muted"],
+        fontweight="bold",
+    )
 
     ax2.set_yticks(y2)
     ax2.set_yticklabels([lbl for _, lbl in rep_pairs])
@@ -286,8 +408,12 @@ def make_fig3() -> tuple[Path, Path]:
     cmap_bad = LinearSegmentedColormap.from_list("bad", ["#F5F7FA", "#FAECD3", "#D6402B"])
 
     # Panel a: Coverage-fault slices (4 recall columns + 2 clean-slice FAR columns)
-    rec_cols = [("water_gap", "Water\ngap"), ("deleted_gap", "Deleted\ngap"),
-                ("edge_truncation", "Edge\ntrunc."), ("random_dropout", "Random\ndropout")]
+    rec_cols = [
+        ("water_gap", "Water\ngap"),
+        ("deleted_gap", "Deleted\ngap"),
+        ("edge_truncation", "Edge\ntrunc."),
+        ("random_dropout", "Random\ndropout"),
+    ]
     far_cols = [("healthy", "Healthy"), ("narrow_fwhm", "Narrow\nFWHM")]
 
     n_r = len(rows_cfg)
@@ -300,17 +426,31 @@ def make_fig3() -> tuple[Path, Path]:
             fc = cmap_good(val / 100.0)
             ax1.add_patch(Rectangle((j, i), 1, 1, fc=fc, ec="#FFFFFF", lw=1.0))
             txt_col = "#FFFFFF" if val >= 85 else PALETTE["ink"]
-            ax1.text(j + 0.5, i + 0.5, f"{val:.1f}" if val not in (0.0, 100.0) else f"{val:.0f}",
-                     ha="center", va="center", fontsize=6.8, fontweight="bold" if val in (0.0, 100.0) else "normal",
-                     color=txt_col)
+            ax1.text(
+                j + 0.5,
+                i + 0.5,
+                f"{val:.1f}" if val not in (0.0, 100.0) else f"{val:.0f}",
+                ha="center",
+                va="center",
+                fontsize=6.8,
+                fontweight="bold" if val in (0.0, 100.0) else "normal",
+                color=txt_col,
+            )
         for j in range(2):
             val = mat_far[i, j]
             fc = cmap_bad(val / 100.0)
             ax1.add_patch(Rectangle((4.24 + j, i), 1, 1, fc=fc, ec="#FFFFFF", lw=1.0))
             txt_col = "#FFFFFF" if val >= 60 else PALETTE["ink"]
-            ax1.text(4.24 + j + 0.5, i + 0.5, f"{val:.0f}" if val in (0.0, 100.0) else f"{val:.1f}",
-                     ha="center", va="center", fontsize=6.8, fontweight="bold" if val >= 50 else "normal",
-                     color=txt_col)
+            ax1.text(
+                4.24 + j + 0.5,
+                i + 0.5,
+                f"{val:.0f}" if val in (0.0, 100.0) else f"{val:.1f}",
+                ha="center",
+                va="center",
+                fontsize=6.8,
+                fontweight="bold" if val >= 50 else "normal",
+                color=txt_col,
+            )
 
     ax1.set_xlim(0, 6.24)
     ax1.set_ylim(n_r, 0)
@@ -321,17 +461,30 @@ def make_fig3() -> tuple[Path, Path]:
     ax1.tick_params(length=0)
     for sp in ax1.spines.values():
         sp.set_visible(False)
-    ax1.text(2.0, -0.35, "Faulty-slice recall (%)", ha="center", va="bottom", fontsize=7.0,
-             fontweight="bold", color=PALETTE["support"])
-    ax1.text(5.24, -0.35, "Clean FAR (%)", ha="center", va="bottom", fontsize=7.0,
-             fontweight="bold", color=PALETTE["FAIL"])
+    ax1.text(
+        2.0,
+        -0.35,
+        "Faulty-slice recall (%)",
+        ha="center",
+        va="bottom",
+        fontsize=7.0,
+        fontweight="bold",
+        color=PALETTE["support"],
+    )
+    ax1.text(
+        5.24, -0.35, "Clean FAR (%)", ha="center", va="bottom", fontsize=7.0, fontweight="bold", color=PALETTE["FAIL"]
+    )
     ax1.set_title("Coverage-fault slices (5-seed mean)", pad=18)
     panel_label(ax1, "a", x=-0.27, y=1.09)
 
     # Panel b: Header-defect slices (5 file-detection columns)
-    hdr_cols = [("duplicate_wavelength", "Duplicate\nwl"), ("length_desync", "Length\ndesync"),
-                ("missing_units", "Missing\nunits"), ("order_inversion", "Order\ninversion"),
-                ("unit_mismatch", "Unit\nmismatch")]
+    hdr_cols = [
+        ("duplicate_wavelength", "Duplicate\nwl"),
+        ("length_desync", "Length\ndesync"),
+        ("missing_units", "Missing\nunits"),
+        ("order_inversion", "Order\ninversion"),
+        ("unit_mismatch", "Unit\nmismatch"),
+    ]
     cmap_hdr = LinearSegmentedColormap.from_list("hdr", ["#F8DDD9", "#FAECD3", "#DCE1EC", "#3C5488"])
     mat_hdr = np.array([[data[k]["per_header_detect"][c] * 100.0 for c, _ in hdr_cols] for k, _ in rows_cfg])
     for i in range(n_r):
@@ -340,9 +493,16 @@ def make_fig3() -> tuple[Path, Path]:
             fc = cmap_hdr(val / 100.0)
             ax2.add_patch(Rectangle((j, i), 1, 1, fc=fc, ec="#FFFFFF", lw=1.0))
             txt_col = "#FFFFFF" if val >= 85 else PALETTE["ink"]
-            ax2.text(j + 0.5, i + 0.5, f"{val:.0f}" if val in (0.0, 100.0) else f"{val:.1f}",
-                     ha="center", va="center", fontsize=6.8, fontweight="bold" if val in (0.0, 100.0) else "normal",
-                     color=txt_col)
+            ax2.text(
+                j + 0.5,
+                i + 0.5,
+                f"{val:.0f}" if val in (0.0, 100.0) else f"{val:.1f}",
+                ha="center",
+                va="center",
+                fontsize=6.8,
+                fontweight="bold" if val in (0.0, 100.0) else "normal",
+                color=txt_col,
+            )
 
     ax2.set_xlim(0, 5)
     ax2.set_ylim(n_r, 0)
@@ -352,8 +512,16 @@ def make_fig3() -> tuple[Path, Path]:
     ax2.tick_params(length=0)
     for sp in ax2.spines.values():
         sp.set_visible(False)
-    ax2.text(2.5, -0.35, "Faulty-file detection (%)", ha="center", va="bottom", fontsize=7.0,
-             fontweight="bold", color=PALETTE["PASS"])
+    ax2.text(
+        2.5,
+        -0.35,
+        "Faulty-file detection (%)",
+        ha="center",
+        va="bottom",
+        fontsize=7.0,
+        fontweight="bold",
+        color=PALETTE["PASS"],
+    )
     ax2.set_title("Header-defect slices (5-seed mean)", pad=18)
     panel_label(ax2, "b", x=-0.05, y=1.09)
 
@@ -373,15 +541,23 @@ def make_fig4() -> tuple[Path, Path]:
 
     # Panel a: Speed & Exact Integration Accuracy (log scale)
     labels_a = ["Audit\nlatency (ms)", "Incl. SRF\nload (ms)", "Max cov.\nerror", "Max shift\nerror (nm)"]
-    ref_v = [r["sec_per_audit"] * 1e3, r["sec_per_audit_incl_srf_load"] * 1e3,
-             r["coverage_max_abs_err"], r["shift_max_abs_err_nm"]]
-    new_v = [n["sec_per_audit"] * 1e3, n["sec_per_audit_incl_srf_load"] * 1e3,
-             n["coverage_max_abs_err"], n["shift_max_abs_err_nm"]]
+    ref_v = [
+        r["sec_per_audit"] * 1e3,
+        r["sec_per_audit_incl_srf_load"] * 1e3,
+        r["coverage_max_abs_err"],
+        r["shift_max_abs_err_nm"],
+    ]
+    new_v = [
+        n["sec_per_audit"] * 1e3,
+        n["sec_per_audit_incl_srf_load"] * 1e3,
+        n["coverage_max_abs_err"],
+        n["shift_max_abs_err_nm"],
+    ]
     mults = [
-        f'{rat["speedup_audit"]:.0f}× faster',
-        f'{rat["speedup_incl_srf_load"]:.0f}× faster',
-        f'{rat["coverage_error_reduction_max"] / 1e12:.1f}×10¹²-fold',
-        f'{rat["shift_error_reduction_max"] / 1e8:.1f}×10⁸-fold',
+        f"{rat['speedup_audit']:.0f}× faster",
+        f"{rat['speedup_incl_srf_load']:.0f}× faster",
+        f"{rat['coverage_error_reduction_max'] / 1e12:.1f}×10¹²-fold",
+        f"{rat['shift_error_reduction_max'] / 1e8:.1f}×10⁸-fold",
     ]
     y = np.arange(len(labels_a))
     for i in range(len(labels_a)):
@@ -390,8 +566,9 @@ def make_fig4() -> tuple[Path, Path]:
     ax1.scatter(new_v, y, s=38, color=PALETTE["support"], marker="D", label="Refactored", zorder=4)
     for i in range(len(labels_a)):
         mid = np.sqrt(ref_v[i] * new_v[i])
-        ax1.text(mid, i - 0.24, mults[i], ha="center", va="bottom", fontsize=6.2,
-                 fontweight="bold", color=PALETTE["PASS"])
+        ax1.text(
+            mid, i - 0.24, mults[i], ha="center", va="bottom", fontsize=6.2, fontweight="bold", color=PALETTE["PASS"]
+        )
     ax1.set_xscale("log")
     ax1.set_xlim(1e-16, 1e2)
     ax1.set_xticks([1e-15, 1e-10, 1e-5, 1e0])
@@ -407,11 +584,15 @@ def make_fig4() -> tuple[Path, Path]:
 
     # Panel b: Footprint & memory (% of frozen reference)
     fp_items = [
-        ("Modules", loc_ref["modules"], loc_new["modules"], f'{loc_ref["modules"]}→{loc_new["modules"]}'),
-        ("Peak RAM", r["peak_bytes_per_audit"] / 1024, n["peak_bytes_per_audit"] / 1024,
-         f'{r["peak_bytes_per_audit"] / 1024:.0f}→{n["peak_bytes_per_audit"] / 1024:.0f} KB'),
-        ("Lines", loc_ref["lines"], loc_new["lines"], f'{loc_ref["lines"]}→{loc_new["lines"]}'),
-        ("SLOC", loc_ref["sloc"], loc_new["sloc"], f'{loc_ref["sloc"]}→{loc_new["sloc"]}'),
+        ("Modules", loc_ref["modules"], loc_new["modules"], f"{loc_ref['modules']}→{loc_new['modules']}"),
+        (
+            "Peak RAM",
+            r["peak_bytes_per_audit"] / 1024,
+            n["peak_bytes_per_audit"] / 1024,
+            f"{r['peak_bytes_per_audit'] / 1024:.0f}→{n['peak_bytes_per_audit'] / 1024:.0f} KB",
+        ),
+        ("Lines", loc_ref["lines"], loc_new["lines"], f"{loc_ref['lines']}→{loc_new['lines']}"),
+        ("SLOC", loc_ref["sloc"], loc_new["sloc"], f"{loc_ref['sloc']}→{loc_new['sloc']}"),
     ]
     y2 = np.arange(len(fp_items))
     pcts = [nv / rv * 100.0 for _, rv, nv, _ in fp_items]
@@ -419,9 +600,16 @@ def make_fig4() -> tuple[Path, Path]:
     bars = ax2.barh(y2, pcts, height=0.50, color=PALETTE["PASS"], zorder=3)
     for bar, (_, rv, nv, txt) in zip(bars, fp_items):
         delta = (nv / rv - 1.0) * 100.0
-        ax2.text(bar.get_width() + 3.0, bar.get_y() + bar.get_height() / 2,
-                 f"{txt}\n({delta:+.0f}%)", va="center", ha="left", fontsize=5.9,
-                 linespacing=1.05, color=PALETTE["ink"])
+        ax2.text(
+            bar.get_width() + 3.0,
+            bar.get_y() + bar.get_height() / 2,
+            f"{txt}\n({delta:+.0f}%)",
+            va="center",
+            ha="left",
+            fontsize=5.9,
+            linespacing=1.05,
+            color=PALETTE["ink"],
+        )
     ax2.set_yticks(y2)
     ax2.set_yticklabels([lbl for lbl, _, _, _ in fp_items], fontsize=6.7)
     ax2.invert_yaxis()
@@ -449,8 +637,13 @@ def make_fig4() -> tuple[Path, Path]:
 
     tracks = [
         (2.45, "Ref A,B,C", r_all.support, PALETTE["FAIL"], f"{r_all.bands[0].coverage:.3f}"),
-        (1.80, "Ref A,C", r_drp.support, PALETTE["FAIL"],
-         f"{r_drp.bands[0].coverage:.3f} (+{r_drp.bands[0].coverage - r_all.bands[0].coverage:.3f}!)"),
+        (
+            1.80,
+            "Ref A,C",
+            r_drp.support,
+            PALETTE["FAIL"],
+            f"{r_drp.bands[0].coverage:.3f} (+{r_drp.bands[0].coverage - r_all.bands[0].coverage:.3f}!)",
+        ),
         (0.95, "New A,B,C", n_all.support, PALETTE["support"], f"{n_all.bands[0].coverage:.3f}"),
         (0.30, "New A,C", n_drp.support, PALETTE["support"], f"{n_drp.bands[0].coverage:.3f} (Δ=0)"),
     ]
@@ -458,8 +651,16 @@ def make_fig4() -> tuple[Path, Path]:
         for a, b in sup:
             ax3.add_patch(Rectangle((a, y0 - 0.14), b - a, 0.28, fc=col, ec="none", zorder=3))
         ax3.text(94.0, y0, lbl, ha="right", va="center", fontsize=6.0, color=PALETTE["ink"])
-        ax3.text(119.8, y0, stat, ha="left", va="center", fontsize=5.9,
-                 fontweight="bold" if col == PALETTE["FAIL"] and "+" in stat else "normal", color=col)
+        ax3.text(
+            119.8,
+            y0,
+            stat,
+            ha="left",
+            va="center",
+            fontsize=5.9,
+            fontweight="bold" if col == PALETTE["FAIL"] and "+" in stat else "normal",
+            color=col,
+        )
 
     ax3.axhline(1.38, color=PALETTE["grid"], ls="--", lw=0.7)
     ax3.set_xlim(94.5, 134.5)

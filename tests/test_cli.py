@@ -11,13 +11,16 @@ from banddoctor.cli import main
 EX = Path(__file__).resolve().parents[1] / "examples"
 
 
-@pytest.mark.parametrize("rel, code", [
-    ("healthy/full_range_nm.hdr", 0),
-    ("healthy/full_range_um.json", 0),
-    ("broken/unit_nm_declared_um_values.hdr", 1),
-    ("broken/water_gap_edge_truncation.hdr", 1),
-    ("broken/vnir_swir_inversion.hdr", 1),
-])
+@pytest.mark.parametrize(
+    "rel, code",
+    [
+        ("healthy/full_range_nm.hdr", 0),
+        ("healthy/full_range_um.json", 0),
+        ("broken/unit_nm_declared_um_values.hdr", 1),
+        ("broken/water_gap_edge_truncation.hdr", 1),
+        ("broken/vnir_swir_inversion.hdr", 1),
+    ],
+)
 def test_exit_codes(rel, code, capsys):
     assert main(["audit", str(EX / rel)]) == code
     assert "summary:" in capsys.readouterr().out
@@ -63,12 +66,15 @@ def test_sensors_listing(capsys):
         assert k in out
 
 
-@pytest.mark.parametrize("thresholds", [
-    ["--fail-coverage", "0.9", "--pass-coverage", "0.8"],
-    ["--pass-coverage", "nan"],
-    ["--fail-coverage", "-0.1"],
-    ["--pass-coverage", "1.1"],
-])
+@pytest.mark.parametrize(
+    "thresholds",
+    [
+        ["--fail-coverage", "0.9", "--pass-coverage", "0.8"],
+        ["--pass-coverage", "nan"],
+        ["--fail-coverage", "-0.1"],
+        ["--pass-coverage", "1.1"],
+    ],
+)
 def test_invalid_thresholds_rejected(thresholds, capsys):
     assert main(["audit", str(EX / "healthy/full_range_nm.hdr"), *thresholds]) == 2
     captured = capsys.readouterr()

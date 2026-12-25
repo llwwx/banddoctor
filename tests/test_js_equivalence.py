@@ -116,13 +116,15 @@ def test_python_vs_js_full_equivalence():
         for sensor in SENSORS:
             name, bands = bd.load_sensor(sensor)
             py_ex.append(bd.audit(meta, name, bands, parse_issues=p_issues))
-            ex_req.append({
-                "text": text,
-                "ext": p.suffix.lower(),
-                "origin": str(p),
-                "sensor": sensor,
-                "want_svg": idx == 0 and sensor == "sentinel2a",
-            })
+            ex_req.append(
+                {
+                    "text": text,
+                    "ext": p.suffix.lower(),
+                    "origin": str(p),
+                    "sensor": sensor,
+                    "want_svg": idx == 0 and sensor == "sentinel2a",
+                }
+            )
 
     fault_req, py_faults = [], []
     for fault in FAULTS:

@@ -18,12 +18,18 @@ def grid(lo: float, hi: float, step: float) -> list[float]:
 
 
 def block(name: str, values: list[float], per_line: int = 8, fmt: str = "{:g}") -> str:
-    rows = [", ".join(fmt.format(v) for v in values[i:i + per_line]) for i in range(0, len(values), per_line)]
+    rows = [", ".join(fmt.format(v) for v in values[i : i + per_line]) for i in range(0, len(values), per_line)]
     return f"{name} = {{\n " + ",\n ".join(rows) + "}\n"
 
 
-def hdr(bands: int, wl: list[float], units: str | None, fwhm: list[float] | None = None,
-        bbl: list[int] | None = None, description: str = "") -> str:
+def hdr(
+    bands: int,
+    wl: list[float],
+    units: str | None,
+    fwhm: list[float] | None = None,
+    bbl: list[int] | None = None,
+    description: str = "",
+) -> str:
     out = "ENVI\n"
     out += f"description = {{\n  {description}}}\n"
     out += f"samples = 1\nlines = 1\nbands = {bands}\nheader offset = 0\nfile type = ENVI Standard\n"
@@ -46,38 +52,71 @@ def main() -> None:
     n = len(wl)
     files: dict[str, str] = {}
 
-    files["healthy/full_range_nm.hdr"] = hdr(n, wl, "Nanometers", fw, [1] * n,
-                                             "Healthy 400-2500 nm, 10 nm sampling, FWHM 10 nm")
+    files["healthy/full_range_nm.hdr"] = hdr(
+        n, wl, "Nanometers", fw, [1] * n, "Healthy 400-2500 nm, 10 nm sampling, FWHM 10 nm"
+    )
     files["healthy/full_range_um.json"] = json.dumps(
-        {"wavelength_units": "micrometers", "bands": n, "wavelength": [round(x / 1000, 4) for x in wl],
-         "fwhm": [round(x / 1000, 4) for x in fw], "bbl": [1] * n}, indent=1)
+        {
+            "wavelength_units": "micrometers",
+            "bands": n,
+            "wavelength": [round(x / 1000, 4) for x in wl],
+            "fwhm": [round(x / 1000, 4) for x in fw],
+            "bbl": [1] * n,
+        },
+        indent=1,
+    )
     files["healthy/full_range.csv"] = "# units: nm\nwavelength,fwhm,bbl\n" + "".join(
-        f"{w:g},{f:g},1\n" for w, f in zip(wl, fw))
+        f"{w:g},{f:g},1\n" for w, f in zip(wl, fw)
+    )
 
     files["broken/unit_nm_declared_um_values.hdr"] = hdr(
-        n, [round(x / 1000, 4) for x in wl], "Nanometers", [round(x / 1000, 4) for x in fw], [1] * n,
-        "Same spectrum as healthy/full_range_nm.hdr; values in micrometers but header says Nanometers")
+        n,
+        [round(x / 1000, 4) for x in wl],
+        "Nanometers",
+        [round(x / 1000, 4) for x in fw],
+        [1] * n,
+        "Same spectrum as healthy/full_range_nm.hdr; values in micrometers but header says Nanometers",
+    )
     files["broken/unit_um_declared_nm_values.hdr"] = hdr(
-        n, wl, "Micrometers", fw, [1] * n,
-        "Same spectrum as healthy/full_range_nm.hdr; values in nanometers but header says Micrometers")
+        n,
+        wl,
+        "Micrometers",
+        fw,
+        [1] * n,
+        "Same spectrum as healthy/full_range_nm.hdr; values in nanometers but header says Micrometers",
+    )
 
     bad = [any(a <= w <= b for a, b in WATER) for w in wl]
     files["broken/length_desync.hdr"] = hdr(
-        n - sum(bad), wl, "Nanometers", fw, [0 if b else 1 for b in bad],
-        "Water-vapour bands were deleted from the cube; wavelength/fwhm/bbl still list all 211")
+        n - sum(bad),
+        wl,
+        "Nanometers",
+        fw,
+        [0 if b else 1 for b in bad],
+        "Water-vapour bands were deleted from the cube; wavelength/fwhm/bbl still list all 211",
+    )
 
     vnir = grid(400, 1050, 10)
     swir = grid(1000, 2500, 10)
     files["broken/vnir_swir_inversion.hdr"] = hdr(
-        len(vnir) + len(swir), vnir + swir, "Nanometers", [10.0] * (len(vnir) + len(swir)),
+        len(vnir) + len(swir),
+        vnir + swir,
+        "Nanometers",
+        [10.0] * (len(vnir) + len(swir)),
         [1] * (len(vnir) + len(swir)),
-        "Two-detector table concatenated without sorting: VNIR ends at 1050 nm, SWIR restarts at 1000 nm")
+        "Two-detector table concatenated without sorting: VNIR ends at 1050 nm, SWIR restarts at 1000 nm",
+    )
 
     wl2 = grid(450, 2250, 10)
     bbl2 = [0 if any(a <= w <= b for a, b in WATER) else 1 for w in wl2]
     files["broken/water_gap_edge_truncation.hdr"] = hdr(
-        len(wl2), wl2, "Nanometers", [10.0] * len(wl2), bbl2,
-        "Range cut to 450-2250 nm and water-vapour windows flagged bad: S2 B1/B12 only half covered, B10 empty")
+        len(wl2),
+        wl2,
+        "Nanometers",
+        [10.0] * len(wl2),
+        bbl2,
+        "Range cut to 450-2250 nm and water-vapour windows flagged bad: S2 B1/B12 only half covered, B10 empty",
+    )
 
     files["broken/missing_units.hdr"] = hdr(n, wl, None, fw, [1] * n, "No wavelength units field")
 
@@ -86,7 +125,8 @@ def main() -> None:
 
     dup = wl[:100] + [wl[99]] + wl[100:]
     files["broken/duplicate_wavelength.json"] = json.dumps(
-        {"wavelength units": "nm", "bands": len(dup), "wavelength": dup, "fwhm": [10.0] * len(dup)}, indent=1)
+        {"wavelength units": "nm", "bands": len(dup), "wavelength": dup, "fwhm": [10.0] * len(dup)}, indent=1
+    )
 
     for rel, text in files.items():
         (EX / rel).write_text(text if text.endswith("\n") else text + "\n", encoding="utf-8", newline="\n")

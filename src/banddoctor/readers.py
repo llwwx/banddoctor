@@ -14,9 +14,21 @@ from pathlib import Path
 
 from .core import FAIL, Issue, SourceMeta, TargetBand, nm_factor, normalize_units
 
-ALIAS = {"wavelength": "wavelength", "wavelengths": "wavelength", "wl": "wavelength", "center": "wavelength",
-         "centre": "wavelength", "lambda": "wavelength", "band center": "wavelength", "fwhm": "fwhm",
-         "bandwidth": "fwhm", "bbl": "bbl", "good": "bbl", "valid": "bbl", "good band": "bbl"}
+ALIAS = {
+    "wavelength": "wavelength",
+    "wavelengths": "wavelength",
+    "wl": "wavelength",
+    "center": "wavelength",
+    "centre": "wavelength",
+    "lambda": "wavelength",
+    "band center": "wavelength",
+    "fwhm": "fwhm",
+    "bandwidth": "fwhm",
+    "bbl": "bbl",
+    "good": "bbl",
+    "valid": "bbl",
+    "good band": "bbl",
+}
 UNIT_RE = re.compile(r"^(.*?)[\s_(\[]+([a-z\u00b5\u03bc]+)[)\]]?$")
 
 
@@ -54,14 +66,25 @@ def parse_envi_header(text: str, origin: str = "<hdr>") -> tuple[SourceMeta, lis
     if buf:
         raise ParseError(f"{origin}: unterminated '{{' in field {buf.partition('=')[0].strip()!r}")
     issues: list[Issue] = []
-    arr = lambda n: None if n not in fields else _numbers(  # noqa: E731
-        [s for s in fields[n].strip().strip("{}").split(",") if s.strip()], n, issues)
+
+    def arr(n: str) -> list[float] | None:
+        if n not in fields:
+            return None
+        values = [s for s in fields[n].strip().strip("{}").split(",") if s.strip()]
+        return _numbers(values, n, issues)
+
     bands = fields.get("bands")
     if bands is not None and not bands.strip().isdigit():
         issues.append(Issue("NONNUMERIC", FAIL, f"bands = {bands!r} is not an integer", True))
     units = fields.get("wavelength units")
-    return SourceMeta(arr("wavelength"), arr("fwhm"), arr("bbl"), units.strip("{} ") if units else None,
-                      int(bands) if bands and bands.strip().isdigit() else None, origin), issues
+    return SourceMeta(
+        arr("wavelength"),
+        arr("fwhm"),
+        arr("bbl"),
+        units.strip("{} ") if units else None,
+        int(bands) if bands and bands.strip().isdigit() else None,
+        origin,
+    ), issues
 
 
 def _table(text: str) -> tuple[list[list[str]], str | None]:
@@ -186,9 +209,16 @@ def _band(name: str, wl: list[float], resp: list[float]) -> TargetBand:
 
 
 def _bands(spec: list[dict], f: float) -> list[TargetBand]:
-    return [_band(b["name"], [float(x) * f for x in b["wavelength"]] if "wavelength" in b else
-                  [(b["start"] + i * b["step"]) * f for i in range(len(b["response"]))],
-                  [float(r) for r in b["response"]]) for b in spec]
+    return [
+        _band(
+            b["name"],
+            [float(x) * f for x in b["wavelength"]]
+            if "wavelength" in b
+            else [(b["start"] + i * b["step"]) * f for i in range(len(b["response"]))],
+            [float(r) for r in b["response"]],
+        )
+        for b in spec
+    ]
 
 
 @lru_cache(maxsize=1)
@@ -235,5 +265,6 @@ def load_srf_file(path: str | Path, units: str | None = None) -> tuple[str, list
     except ValueError as e:
         raise ParseError(f"{p}: non-numeric SRF value ({e})") from e
     wl = [r[0] * nm_factor(u) for r in data]
-    return p.stem, [_band(h.strip(), wl, [r[j] if j < len(r) else 0.0 for r in data]) for j, h in
-                    enumerate(rows[0]) if j]
+    return p.stem, [
+        _band(h.strip(), wl, [r[j] if j < len(r) else 0.0 for r in data]) for j, h in enumerate(rows[0]) if j
+    ]

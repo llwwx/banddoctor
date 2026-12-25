@@ -17,13 +17,28 @@ from banddoctor import SourceMeta, TargetBand, load_sensor, sensor_ids
 from banddoctor.core import nm_factor, normalize_units
 
 WATER = [(1340.0, 1460.0), (1790.0, 1960.0)]
-FAULTS = ["healthy", "narrow_fwhm", "water_gap", "deleted_gap", "edge_truncation", "random_dropout",
-          "unit_mismatch", "missing_units", "length_desync", "order_inversion", "duplicate_wavelength"]
+FAULTS = [
+    "healthy",
+    "narrow_fwhm",
+    "water_gap",
+    "deleted_gap",
+    "edge_truncation",
+    "random_dropout",
+    "unit_mismatch",
+    "missing_units",
+    "length_desync",
+    "order_inversion",
+    "duplicate_wavelength",
+]
 HEADER_FAULTS = {"unit_mismatch", "missing_units", "length_desync", "order_inversion", "duplicate_wavelength"}
 COVERAGE_FAULTS = ["healthy", "narrow_fwhm", "water_gap", "deleted_gap", "edge_truncation", "random_dropout"]
-ROOT_CAUSE = {"unit_mismatch": {"UNITS_MAGNITUDE"}, "missing_units": {"UNITS_MISSING"},
-              "length_desync": {"LEN_WAVELENGTH", "LEN_FWHM", "LEN_BBL"}, "order_inversion": {"ORDER_INVERSION"},
-              "duplicate_wavelength": {"DUPLICATE_WAVELENGTH"}}
+ROOT_CAUSE = {
+    "unit_mismatch": {"UNITS_MAGNITUDE"},
+    "missing_units": {"UNITS_MISSING"},
+    "length_desync": {"LEN_WAVELENGTH", "LEN_FWHM", "LEN_BBL"},
+    "order_inversion": {"ORDER_INVERSION"},
+    "duplicate_wavelength": {"DUPLICATE_WAVELENGTH"},
+}
 TAU = 0.005  # reflectance units: a band is distorted when P95 |naive - truth| exceeds this
 
 
@@ -72,20 +87,41 @@ def make_case(fault: str, rng: np.random.Generator) -> Case:
     elif fault == "deleted_gap":
         keep = ~_in_windows(c, _jitter_windows(rng))
         no_fwhm = rng.random() < 0.5
-        case = Case(fault, SourceMeta(wavelength=c[keep].tolist(), fwhm=None if no_fwhm else f[keep].tolist(), bbl=None,
-                                      units="nm", bands=int(keep.sum()), origin=fault), c[keep], f[keep], c, f,
-                    {"no_fwhm": no_fwhm})
+        case = Case(
+            fault,
+            SourceMeta(
+                wavelength=c[keep].tolist(),
+                fwhm=None if no_fwhm else f[keep].tolist(),
+                bbl=None,
+                units="nm",
+                bands=int(keep.sum()),
+                origin=fault,
+            ),
+            c[keep],
+            f[keep],
+            c,
+            f,
+            {"no_fwhm": no_fwhm},
+        )
     elif fault == "edge_truncation":
         lo, hi = rng.uniform(430, 520), rng.uniform(2100, 2400)
         keep = (c >= lo) & (c <= hi)
         k = int(keep.sum())
-        case = Case(fault, SourceMeta(wavelength=c[keep].tolist(), fwhm=f[keep].tolist(), bbl=[1.0] * k, units="nm",
-                                      bands=k, origin=fault), c[keep], f[keep], c, f)
+        case = Case(
+            fault,
+            SourceMeta(
+                wavelength=c[keep].tolist(), fwhm=f[keep].tolist(), bbl=[1.0] * k, units="nm", bands=k, origin=fault
+            ),
+            c[keep],
+            f[keep],
+            c,
+            f,
+        )
     elif fault == "random_dropout":
         bad = np.zeros(n, bool)
         for _ in range(rng.integers(1, 5)):
             k = int(rng.integers(0, n - 10))
-            bad[k:k + int(rng.integers(2, 9))] = True
+            bad[k : k + int(rng.integers(2, 9))] = True
         meta.bbl = (~bad).astype(float).tolist()
     elif fault == "unit_mismatch":
         if rng.random() < 0.5:
@@ -115,8 +151,16 @@ def make_case(fault: str, rng: np.random.Generator) -> Case:
         f2 = np.full_like(c2, f[0])
         edge = np.concatenate([np.zeros(len(v), bool), s <= v[-1]])  # SWIR detector-edge overlap bands
         ref = np.round(np.concatenate([v, s[s > v[-1]]]), 3)
-        case = Case(fault, SourceMeta(wavelength=c2.tolist(), fwhm=f2.tolist(), bbl=[1.0] * len(c2), units="nm",
-                                      bands=len(c2), origin=fault), c2, f2, ref, np.full_like(ref, f[0]))
+        case = Case(
+            fault,
+            SourceMeta(
+                wavelength=c2.tolist(), fwhm=f2.tolist(), bbl=[1.0] * len(c2), units="nm", bands=len(c2), origin=fault
+            ),
+            c2,
+            f2,
+            ref,
+            np.full_like(ref, f[0]),
+        )
         case.data_gain = np.where(edge, 1 + rng.choice([-1, 1]) * rng.uniform(0.04, 0.10, len(c2)), 1.0)
     elif fault == "duplicate_wavelength":
         k = int(rng.integers(5, n - 6))
@@ -194,8 +238,11 @@ def label_case(case: Case, lib: np.ndarray, srf_m: np.ndarray, truth: np.ndarray
     if case.data_gain is not None:
         vals = vals * case.data_gain
     xp, valid = naive_view(case.meta, len(case.data_centers))
-    est = naive_resample_fast(xp[valid], vals[:, : len(xp)][:, valid], srf_m) if valid.any() else \
-        np.full_like(truth, np.nan)
+    est = (
+        naive_resample_fast(xp[valid], vals[:, : len(xp)][:, valid], srf_m)
+        if valid.any()
+        else np.full_like(truth, np.nan)
+    )
     ref_vals = lib @ gaussian_matrix(case.ref_centers, case.ref_fwhm).T
     clean = naive_resample_fast(case.ref_centers, ref_vals, srf_m)
     err = np.nan_to_num(np.abs(est - truth), nan=1.0)

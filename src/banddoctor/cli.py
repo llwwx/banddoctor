@@ -62,6 +62,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if not 0 <= ns.fail_coverage <= ns.pass_coverage <= 1:
             raise ValueError("coverage thresholds must satisfy 0 <= fail <= pass <= 1")
+        if ns.svg and ns.svg.exists():
+            for original in (ns.source, ns.srf):
+                if original and ns.svg.samefile(original):
+                    raise ValueError("SVG output would overwrite an input file")
         meta, issues = _source(ns)
         name, bands = load_srf_file(ns.srf, ns.srf_units) if ns.srf else load_sensor(ns.sensor)
     except (ParseError, OSError, KeyError, ValueError) as e:

@@ -1,38 +1,85 @@
-# banddoctor
+<div align="center">
 
-**Catch spectral coverage failures before resampling hyperspectral data.**
+<img src="assets/banner.svg" width="960" alt="banddoctor · Which bands survive resampling?">
 
-[![CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-238636)](LICENSE)
-[![Runtime](https://img.shields.io/badge/Runtime-stdlib-only-0A7E8C)](pyproject.toml)
+**Check wavelength units, missing bands and spectral response coverage before resampling.**
 
-**English** · [简体中文](README.zh-CN.md)
+<img src="assets/badges.svg" height="22" alt="banddoctor 0.2.0 · Python · stdlib · Ruff">
 
-[Experiment report](docs/experiment_report.md) · [Browser demo](space/index.html)
+**English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml) · [License](LICENSE)
 
-Wrong wavelength units, deleted absorption windows and truncated spectral edges can silently corrupt interpolation. Audit ENVI/CSV/JSON metadata and target spectral response functions (SRFs) before resampling. Generate deterministic text, JSON and standalone SVG without altering source data.
+[Why banddoctor?](#why-banddoctor) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
 
-## Install and verify
+</div>
 
-~~~bash
+## Why banddoctor?
+
+A header can contain micrometre values marked as nanometres, a bad-band mask shorter than the wavelength list, or a deleted absorption window. Check the metadata before requesting any resampled values. [Experiment report](docs/experiment_report.md) · [Offline demo](space/index.html)
+
+<p align="center">
+  <img src="assets/concept.svg" width="960" alt="A wide wavelength span can still leave B10 uncovered">
+</p>
+
+## Quick start
+
+```bash
 git clone https://github.com/llwwx/banddoctor.git
 cd banddoctor
 python -m pip install .
-~~~
-~~~bash
+```
+```bash
 banddoctor audit examples/healthy/full_range_nm.hdr --sensor sentinel2a
 banddoctor audit examples/broken/water_gap_edge_truncation.hdr --sensor sentinel2a
-~~~
+```
 
-~~~text
+```text
 summary: 13 PASS, 0 WARN, 0 FAIL -> PASS
 summary: 10 PASS, 1 WARN, 2 FAIL -> FAIL
-~~~
+```
 
 Actual summary lines above. The second command intentionally returns exit code 1, identifying under-covered B1 and B10.
 
 ![SRF coverage diagnostic](assets/figures/fig1_diagnostic_mechanism.png)
+
+<p align="center">
+  <img src="assets/demo.svg" width="960" alt="Sentinel-2A · valid support">
+</p>
+
+## Reading the result
+
+The missing interval covers B10 completely. B1 is truncated at the short-wavelength edge and B12 retains enough response for a warning. Inspect individual bands before averaging across a sensor.
+
+```python
+from banddoctor import audit, load_sensor, load_source
+
+meta, issues = load_source("examples/broken/water_gap_edge_truncation.hdr")
+name, bands = load_sensor("sentinel2a")
+report = audit(meta, name, bands, parse_issues=issues)
+b10 = next(b for b in report.bands if b.name == "B10")
+assert b10.coverage == 0 and b10.verdict == "FAIL"
+```
+
+After installing the package, this command can gate a CI job.
+
+```bash
+banddoctor audit examples/healthy/full_range_nm.hdr --sensor sentinel2a --json
+```
+
+## Input, output and exit codes
+
+| Item | Contract |
+| --- | --- |
+| `wavelength` / `units` | Increasing band centres in nm or µm. Declare confirmed units explicitly. |
+| `fwhm` / `bbl` | One width or mask flag per band when supplied. Bad-band indices start at 1 on the CLI. |
+| `--json` / `--svg` | Print the report or write an overlay. Keep the SVG path separate from the source and SRF. |
+
+`0` PASS or WARN · `1` FAIL · `2` invalid arguments, parse or file error.
+
+Selected fields from the example report
+
+```json
+{"sensor": "Sentinel-2A MSI", "units": "nm", "n_bands": 181, "n_valid": 149}
+```
 
 ## CLI and Python API
 
@@ -142,7 +189,6 @@ python scripts/sync_space.py             # sync sensors.json + examples into spa
 python scripts/make_figures.py           # export 800 dpi PNG + vector EPS to assets/figures/
 ```
 
-
 ## Scope & troubleshooting
 
 Metadata-supported SRF coverage is not ground-truth reflectance or sensor calibration. The synthetic evidence below applies to the perturbations and seeds in the experiment report. Explicitly declare confirmed units; thresholds must satisfy 0 ≤ fail ≤ pass ≤ 1. SVG write errors return 2.
@@ -152,3 +198,22 @@ Metadata-supported SRF coverage is not ground-truth reflectance or sensor calibr
 Include a minimal header or custom SRF when reporting a surprising decision. Install `python -m pip install ".[dev]"` before running the tests above; preserve Python/JS parity for core changes.
 
 [Report an issue](https://github.com/llwwx/banddoctor/issues) · [MIT License](LICENSE)
+
+## Release checks
+
+Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
+
+Install Node.js for the browser parity tests.
+
+```bash
+python -m pip install ".[dev]" build "ruff==0.17.8"
+ruff check .
+ruff format --check .
+python -m pytest -v
+python -m build
+python tools/check_release.py dist
+```
+
+## License
+
+[MIT](LICENSE)

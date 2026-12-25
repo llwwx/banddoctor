@@ -9,16 +9,30 @@ from __future__ import annotations
 
 import math
 from bisect import bisect_left, bisect_right
+from dataclasses import asdict, dataclass, field
 from itertools import compress, islice
 from operator import le, lt, sub
-from dataclasses import asdict, dataclass, field
 
 PASS, WARN, FAIL, INFO = "PASS", "WARN", "FAIL", "INFO"
 PLAUSIBLE_NM = (100.0, 20000.0)  # UV to thermal IR
 _BBL_OK = frozenset((0.0, 1.0))
-UNITS = {"nm": "nm", "nanometer": "nm", "nanometers": "nm", "nanometre": "nm", "nanometres": "nm",
-         "um": "um", "\u00b5m": "um", "\u03bcm": "um", "mum": "um", "micron": "um", "microns": "um",
-         "micrometer": "um", "micrometers": "um", "micrometre": "um", "micrometres": "um"}
+UNITS = {
+    "nm": "nm",
+    "nanometer": "nm",
+    "nanometers": "nm",
+    "nanometre": "nm",
+    "nanometres": "nm",
+    "um": "um",
+    "\u00b5m": "um",
+    "\u03bcm": "um",
+    "mum": "um",
+    "micron": "um",
+    "microns": "um",
+    "micrometer": "um",
+    "micrometers": "um",
+    "micrometre": "um",
+    "micrometres": "um",
+}
 Interval = tuple[float, float]
 
 
@@ -188,14 +202,22 @@ def check_header(meta: SourceMeta) -> list[Issue]:
             af = nm_factor(alt)
             fits = PLAUSIBLE_NM[0] <= lo_r * af and hi_r * af <= PLAUSIBLE_NM[1]
             hint = f"; consistent with '{alt}'" if fits else ""
-            add(Issue("UNITS_MAGNITUDE", FAIL,
-                      f"declared '{meta.units}' but values span {lo_r:g}-{hi_r:g} ({lo:g}-{hi:g} nm), "
-                      f"outside {PLAUSIBLE_NM[0]:g}-{PLAUSIBLE_NM[1]:g} nm{hint}", True))
+            add(
+                Issue(
+                    "UNITS_MAGNITUDE",
+                    FAIL,
+                    f"declared '{meta.units}' but values span {lo_r:g}-{hi_r:g} ({lo:g}-{hi:g} nm), "
+                    f"outside {PLAUSIBLE_NM[0]:g}-{PLAUSIBLE_NM[1]:g} nm{hint}",
+                    True,
+                )
+            )
     if not ordered:
         dups = [i for i in range(len(wl) - 1) if wl[i] == wl[i + 1]]
         invs = [i for i in range(len(wl) - 1) if wl[i] > wl[i + 1]]
-        for code, idx, what in (("DUPLICATE_WAVELENGTH", dups, "repeated wavelength"),
-                                ("ORDER_INVERSION", invs, "wavelength decreases (detector junction or unsorted)")):
+        for code, idx, what in (
+            ("DUPLICATE_WAVELENGTH", dups, "repeated wavelength"),
+            ("ORDER_INVERSION", invs, "wavelength decreases (detector junction or unsorted)"),
+        ):
             if idx:
                 at = "; ".join(f"band {i + 1}->{i + 2}: {wl[i]:g} -> {wl[i + 1]:g}" for i in idx[:4])
                 add(Issue(code, FAIL, f"{what} at {at}" + (f" (+{len(idx) - 4} more)" if len(idx) > 4 else "")))
@@ -229,7 +251,7 @@ def local_steps(centers: list[float], window: int = 2) -> list[float | None]:
     res: list[float | None] = [None] * n
     if window == 2 and n >= 5 and min(gaps) > 0.0:
         for r in (0, 1, n - 2, n - 1):
-            res[r] = _median_pos(gaps[max(0, r - 2): r + 2])
+            res[r] = _median_pos(gaps[max(0, r - 2) : r + 2])
         for r in range(2, n - 2):
             a, b, c, d = gaps[r - 2], gaps[r - 1], gaps[r], gaps[r + 1]
             if a > b:
@@ -239,7 +261,7 @@ def local_steps(centers: list[float], window: int = 2) -> list[float | None]:
             res[r] = ((a if a > c else c) + (b if b < d else d)) * 0.5
     else:
         for r in range(n):
-            res[r] = _median_pos(gaps[max(0, r - window): r + window])
+            res[r] = _median_pos(gaps[max(0, r - window) : r + window])
     if sorted_ok:
         return res
     out: list[float | None] = [None] * n
@@ -248,8 +270,9 @@ def local_steps(centers: list[float], window: int = 2) -> list[float | None]:
     return out
 
 
-def build_support(centers: list[float], fwhm: list[float] | None, valid: list[bool],
-                  tol: float = 0.5) -> list[Interval]:
+def build_support(
+    centers: list[float], fwhm: list[float] | None, valid: list[bool], tol: float = 0.5
+) -> list[Interval]:
     """Union of half-maximum intervals of valid bands (width = fwhm, else local step), plus
     every gap between two valid bands A < C with C_lo - A_hi <= tol x min(width_A, width_C).
 
@@ -302,8 +325,11 @@ def build_support(centers: list[float], fwhm: list[float] | None, valid: list[bo
         left, right = merged[-1][1], nxt[0]
         a0, c0, c1 = bisect_left(los, right - back), bisect_left(los, right), bisect_right(los, left + reach)
         lefts = list(zip(his[a0:c0], ws[a0:c0]))
-        if any(c_lo - a_hi <= tol * (a_w if a_w < c_w else c_w)
-               for c_lo, c_w in zip(los[c0:c1], ws[c0:c1]) for a_hi, a_w in lefts):
+        if any(
+            c_lo - a_hi <= tol * (a_w if a_w < c_w else c_w)
+            for c_lo, c_w in zip(los[c0:c1], ws[c0:c1])
+            for a_hi, a_w in lefts
+        ):
             merged[-1] = (merged[-1][0], nxt[1])
         else:
             merged.append(nxt)
@@ -333,8 +359,9 @@ def measure(band: TargetBand, support: list[Interval], his: list[float] | None =
     return band.center, band.width, c0 / t0, (c1 / c0 - band._rel_c) if c0 > 0 else None, gaps
 
 
-def decide(coverage: float | None, shift: float | None, width: float,
-           cfg: AuditConfig = AuditConfig()) -> tuple[str, list[str]]:
+def decide(
+    coverage: float | None, shift: float | None, width: float, cfg: AuditConfig = AuditConfig()
+) -> tuple[str, list[str]]:
     if not coverage or shift is None:
         return FAIL, ["no valid input under the response"]
     if coverage >= cfg.pass_coverage:
@@ -344,8 +371,13 @@ def decide(coverage: float | None, shift: float | None, width: float,
     return (FAIL if coverage < cfg.fail_coverage or rel > cfg.fail_shift else WARN), reasons
 
 
-def audit(meta: SourceMeta, sensor: str, bands: list[TargetBand], cfg: AuditConfig = AuditConfig(),
-          parse_issues: list[Issue] | None = None) -> Report:
+def audit(
+    meta: SourceMeta,
+    sensor: str,
+    bands: list[TargetBand],
+    cfg: AuditConfig = AuditConfig(),
+    parse_issues: list[Issue] | None = None,
+) -> Report:
     issues = list(parse_issues or []) + check_header(meta)
     units, wl = normalize_units(meta.units), list(meta.wavelength or [])
     support: list[Interval] = []
@@ -395,5 +427,16 @@ def audit(meta: SourceMeta, sensor: str, bands: list[TargetBand], cfg: AuditConf
                 break
             if r.verdict == WARN:
                 verdict = WARN
-    return Report(meta.origin, sensor, units, len(wl) if meta.bands is None else meta.bands, n_valid, issues,
-                  support, results, verdict, mode, list(zip(wl, valid)))
+    return Report(
+        meta.origin,
+        sensor,
+        units,
+        len(wl) if meta.bands is None else meta.bands,
+        n_valid,
+        issues,
+        support,
+        results,
+        verdict,
+        mode,
+        list(zip(wl, valid)),
+    )

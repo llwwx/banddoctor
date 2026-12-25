@@ -11,8 +11,7 @@ from __future__ import annotations
 import numpy as np
 
 WL = np.arange(350.0, 2601.0, 1.0)
-CLASSES = ["vegetation", "dry_vegetation", "soil", "water", "snow", "asphalt", "concrete", "kaolinite",
-           "calcite"]
+CLASSES = ["vegetation", "dry_vegetation", "soil", "water", "snow", "asphalt", "concrete", "kaolinite", "calcite"]
 
 
 def _g(c: float, w: float) -> np.ndarray:
@@ -40,8 +39,13 @@ def spectrum(kind: str, rng: np.random.Generator) -> np.ndarray:
         r = r * (1 - j(0.18) * _g(p(2100), 35) - j(0.12) * _g(p(2300), 30)) * _leaf_water(j(0.25, 0.4))
     elif kind == "soil":
         r = j(0.07) + j(0.33) * (1 - np.exp(-(WL - 350) / j(550)))
-        r = r * (1 - j(0.10) * _g(p(900), 70) - j(0.10) * _g(1415, 20) - j(0.14) * _g(1915, 30)
-                 - j(0.12) * _g(p(2205, 4), 22))
+        r = r * (
+            1
+            - j(0.10) * _g(p(900), 70)
+            - j(0.10) * _g(1415, 20)
+            - j(0.14) * _g(1915, 30)
+            - j(0.12) * _g(p(2205, 4), 22)
+        )
     elif kind == "water":
         r = j(0.05) * _g(p(500), 70) + j(0.012) * _g(p(690), 15) + 0.01 * np.exp(-(WL - 350) / 120)
         r = r + 0.002 * _s(2000, 200)
@@ -55,8 +59,14 @@ def spectrum(kind: str, rng: np.random.Generator) -> np.ndarray:
         r = j(0.22) + j(0.16) * _s(p(500), 80) - j(0.05) * _g(1900, 40) - j(0.06) * _g(p(2330), 30)
     elif kind == "kaolinite":
         r = j(0.55) + j(0.2) * _s(500, 100)
-        r = r * (1 - j(0.12) * _g(1395, 8) - j(0.14) * _g(1414, 9) - j(0.28) * _g(2165, 12)
-                 - j(0.38) * _g(2207, 14) - 0.08 * _g(1915, 25))
+        r = r * (
+            1
+            - j(0.12) * _g(1395, 8)
+            - j(0.14) * _g(1414, 9)
+            - j(0.28) * _g(2165, 12)
+            - j(0.38) * _g(2207, 14)
+            - 0.08 * _g(1915, 25)
+        )
     elif kind == "calcite":
         r = j(0.45) + j(0.25) * _s(500, 120)
         r = r * (1 - j(0.40) * _g(p(2340, 3), 28) - j(0.12) * _g(1995, 25) - 0.1 * _g(1880, 30))

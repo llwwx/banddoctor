@@ -11,6 +11,7 @@ import json
 import re
 import struct
 import sys
+
 try:
     import tomllib
 except ModuleNotFoundError:  # Python < 3.11
@@ -83,11 +84,7 @@ def test_space_data_in_sync_with_sensors_and_examples():
 
 def test_examples_and_expected_json_match_bijectively():
     exp = json.loads((ROOT / "examples" / "expected.json").read_text(encoding="utf-8"))
-    on_disk = {
-        f"{group}/{p.name}"
-        for group in ("healthy", "broken")
-        for p in (ROOT / "examples" / group).glob("*")
-    }
+    on_disk = {f"{group}/{p.name}" for group in ("healthy", "broken") for p in (ROOT / "examples" / group).glob("*")}
     assert set(exp) == on_disk
 
 
@@ -96,10 +93,10 @@ def _png_dpi(path: Path) -> tuple[float, float]:
     assert data[:8] == b"\x89PNG\r\n\x1a\n"
     pos = 8
     while pos < len(data):
-        length = struct.unpack(">I", data[pos: pos + 4])[0]
-        ctype = data[pos + 4: pos + 8]
+        length = struct.unpack(">I", data[pos : pos + 4])[0]
+        ctype = data[pos + 4 : pos + 8]
         if ctype == b"pHYs":
-            xppm, yppm, unit = struct.unpack(">IIB", data[pos + 8: pos + 17])
+            xppm, yppm, unit = struct.unpack(">IIB", data[pos + 8 : pos + 17])
             assert unit == 1, f"{path.name}: PNG pHYs unit is not meters"
             return xppm * 0.0254, yppm * 0.0254
         pos += 12 + length

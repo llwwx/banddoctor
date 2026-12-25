@@ -48,22 +48,25 @@ def meta(**kw):
     return SourceMeta(**base)
 
 
-@pytest.mark.parametrize("kw, code", [
-    (dict(wavelength=[]), "NO_WAVELENGTH"),
-    (dict(bands=5), "LEN_WAVELENGTH"),
-    (dict(fwhm=[10.0] * 3), "LEN_FWHM"),
-    (dict(bbl=[1.0] * 5), "LEN_BBL"),
-    (dict(units=None), "UNITS_MISSING"),
-    (dict(units="furlongs"), "UNITS_UNKNOWN"),
-    (dict(units="nm", wavelength=[0.4, 0.41, 0.42, 0.43]), "UNITS_MAGNITUDE"),
-    (dict(units="um"), "UNITS_MAGNITUDE"),
-    (dict(wavelength=[400.0, 410, 410, 430]), "DUPLICATE_WAVELENGTH"),
-    (dict(wavelength=[400.0, 420, 410, 430]), "ORDER_INVERSION"),
-    (dict(fwhm=[10.0, 0, 10, 10]), "FWHM_NONPOSITIVE"),
-    (dict(bbl=[1.0, 2, 1, 1]), "BBL_VALUE"),
-    (dict(wavelength=[400.0, float("nan"), 420, 430]), "NONFINITE"),
-    (dict(bad_bands=[7]), "BAD_BAND_INDEX"),
-])
+@pytest.mark.parametrize(
+    "kw, code",
+    [
+        (dict(wavelength=[]), "NO_WAVELENGTH"),
+        (dict(bands=5), "LEN_WAVELENGTH"),
+        (dict(fwhm=[10.0] * 3), "LEN_FWHM"),
+        (dict(bbl=[1.0] * 5), "LEN_BBL"),
+        (dict(units=None), "UNITS_MISSING"),
+        (dict(units="furlongs"), "UNITS_UNKNOWN"),
+        (dict(units="nm", wavelength=[0.4, 0.41, 0.42, 0.43]), "UNITS_MAGNITUDE"),
+        (dict(units="um"), "UNITS_MAGNITUDE"),
+        (dict(wavelength=[400.0, 410, 410, 430]), "DUPLICATE_WAVELENGTH"),
+        (dict(wavelength=[400.0, 420, 410, 430]), "ORDER_INVERSION"),
+        (dict(fwhm=[10.0, 0, 10, 10]), "FWHM_NONPOSITIVE"),
+        (dict(bbl=[1.0, 2, 1, 1]), "BBL_VALUE"),
+        (dict(wavelength=[400.0, float("nan"), 420, 430]), "NONFINITE"),
+        (dict(bad_bands=[7]), "BAD_BAND_INDEX"),
+    ],
+)
 def test_header_codes(kw, code):
     assert code in {i.code for i in check_header(meta(**kw))}
 
@@ -98,22 +101,28 @@ def test_custom_srf_csv_and_json(tmp_path):
     name, bands = load_srf_file(p)
     assert [b.name for b in bands] == ["A", "B"] and bands[0].wavelength[0] == pytest.approx(400)
     q = tmp_path / "s.json"
-    q.write_text(json.dumps({"name": "X", "units": "nm", "bands": [
-        {"name": "A", "wavelength": [400, 450, 500], "response": [0, 2, 0]}]}), encoding="utf-8")
+    q.write_text(
+        json.dumps(
+            {"name": "X", "units": "nm", "bands": [{"name": "A", "wavelength": [400, 450, 500], "response": [0, 2, 0]}]}
+        ),
+        encoding="utf-8",
+    )
     name, bands = load_srf_file(q)
     assert name == "X" and max(bands[0].response) == 1
 
 
 def test_custom_srf_requires_units(tmp_path):
     from banddoctor import ParseError
+
     p = tmp_path / "s.csv"
     p.write_text("wavelength,A\n400,0\n450,1\n500,0\n", encoding="utf-8")
     with pytest.raises(ParseError):
         load_srf_file(p)
 
 
-@pytest.mark.parametrize("sensor, n", [("sentinel2a", 13), ("sentinel2b", 13), ("landsat8", 9), ("landsat9", 9),
-                                       ("enmap", 224)])
+@pytest.mark.parametrize(
+    "sensor, n", [("sentinel2a", 13), ("sentinel2b", 13), ("landsat8", 9), ("landsat9", 9), ("enmap", 224)]
+)
 def test_builtin_sensors(sensor, n):
     name, bands = load_sensor(sensor)
     assert len(bands) == n and all(max(b.response) == 1 for b in bands)

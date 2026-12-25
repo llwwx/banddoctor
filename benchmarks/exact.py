@@ -21,7 +21,7 @@ def _moments(wl: list[float], r: list[float], a: Q, b: Q) -> tuple[Q, Q]:
         beta = (y1 - y0) / (x1 - x0)
         alpha = y0 - beta * x0
         m0 += alpha * (u1 - u0) + beta * (u1 * u1 - u0 * u0) / 2
-        m1 += alpha * (u1 * u1 - u0 * u0) / 2 + beta * (u1 ** 3 - u0 ** 3) / 3
+        m1 += alpha * (u1 * u1 - u0 * u0) / 2 + beta * (u1**3 - u0**3) / 3
     return m0, m1
 
 

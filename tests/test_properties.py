@@ -28,13 +28,19 @@ def srf_band(draw) -> TargetBand:
     """Arbitrary piecewise-linear SRF with >= 3 strictly increasing wavelengths and positive peak."""
     n = draw(st.integers(min_value=3, max_value=25))
     lo = draw(st.floats(min_value=400.0, max_value=2200.0, allow_nan=False, allow_infinity=False))
-    steps = draw(st.lists(st.floats(min_value=0.5, max_value=15.0, allow_nan=False, allow_infinity=False),
-                          min_size=n - 1, max_size=n - 1))
+    steps = draw(
+        st.lists(
+            st.floats(min_value=0.5, max_value=15.0, allow_nan=False, allow_infinity=False),
+            min_size=n - 1,
+            max_size=n - 1,
+        )
+    )
     wl = [lo]
     for s in steps:
         wl.append(wl[-1] + s)
-    raw = draw(st.lists(st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_infinity=False),
-                        min_size=n, max_size=n))
+    raw = draw(
+        st.lists(st.floats(min_value=0.0, max_value=1.0, allow_nan=False, allow_infinity=False), min_size=n, max_size=n)
+    )
     peak_idx = draw(st.integers(min_value=0, max_value=n - 1))
     raw[peak_idx] = 1.0
     return TargetBand("T", wl, raw)
@@ -46,8 +52,16 @@ def disjoint_support(draw, lo: float = 350.0, hi: float = 2600.0) -> list[tuple[
     k = draw(st.integers(min_value=0, max_value=8))
     if k == 0:
         return []
-    pts = sorted(draw(st.lists(st.floats(min_value=lo, max_value=hi, allow_nan=False, allow_infinity=False),
-                               min_size=2 * k, max_size=2 * k, unique=True)))
+    pts = sorted(
+        draw(
+            st.lists(
+                st.floats(min_value=lo, max_value=hi, allow_nan=False, allow_infinity=False),
+                min_size=2 * k,
+                max_size=2 * k,
+                unique=True,
+            )
+        )
+    )
     return [(pts[2 * i], pts[2 * i + 1]) for i in range(k)]
 
 
@@ -55,17 +69,22 @@ def disjoint_support(draw, lo: float = 350.0, hi: float = 2600.0) -> list[tuple[
 def band_cloud(draw, min_n: int = 1, max_n: int = 14):
     """Random (centers, fwhm, valid, tol) tuple."""
     n = draw(st.integers(min_value=min_n, max_value=max_n))
-    centers = draw(st.lists(st.floats(min_value=400.0, max_value=600.0, allow_nan=False, allow_infinity=False),
-                            min_size=n, max_size=n))
-    widths = draw(st.lists(st.floats(min_value=0.5, max_value=30.0, allow_nan=False, allow_infinity=False),
-                           min_size=n, max_size=n))
+    centers = draw(
+        st.lists(
+            st.floats(min_value=400.0, max_value=600.0, allow_nan=False, allow_infinity=False), min_size=n, max_size=n
+        )
+    )
+    widths = draw(
+        st.lists(
+            st.floats(min_value=0.5, max_value=30.0, allow_nan=False, allow_infinity=False), min_size=n, max_size=n
+        )
+    )
     valid = draw(st.lists(st.booleans(), min_size=n, max_size=n))
     tol = draw(st.sampled_from([0.0, 0.25, 0.5, 1.0]))
     return centers, widths, valid, tol
 
 
-def _brute_support(centers: list[float], fwhm: list[float], valid: list[bool],
-                   tol: float) -> list[tuple[float, float]]:
+def _brute_support(centers: list[float], fwhm: list[float], valid: list[bool], tol: float) -> list[tuple[float, float]]:
     """O(n^2) declarative specification of pairwise gap-filled valid support."""
     items = [(c - w * 0.5, c + w * 0.5, w) for c, w, ok in zip(centers, fwhm, valid) if ok and w]
     if not items:
@@ -262,8 +281,11 @@ def test_nonfinite_always_blocks(n: int, bad_val: float, field_name: str):
 
 
 @settings(max_examples=80, deadline=None)
-@given(xs=st.lists(st.floats(min_value=100.0, max_value=3000.0, allow_nan=False, allow_infinity=False),
-                   min_size=2, max_size=40))
+@given(
+    xs=st.lists(
+        st.floats(min_value=100.0, max_value=3000.0, allow_nan=False, allow_infinity=False), min_size=2, max_size=40
+    )
+)
 def test_local_steps_fast_path_matches_reference(xs: list[float]):
     got = local_steps(xs)
     exp = ref_support.local_steps(xs)

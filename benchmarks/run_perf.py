@@ -30,8 +30,9 @@ SENSORS = new.sensor_ids()
 
 
 def workload(seed: int = 0, instances: int = 6):
-    return [make_case(f, np.random.default_rng([seed, FAULTS.index(f), i])).meta
-            for f in FAULTS for i in range(instances)]
+    return [
+        make_case(f, np.random.default_rng([seed, FAULTS.index(f), i])).meta for f in FAULTS for i in range(instances)
+    ]
 
 
 def timed(engine, metas, bands_by_sensor, reps: int) -> float:
@@ -76,8 +77,13 @@ def accuracy(engine, metas, bands_by_sensor) -> dict:
                 if shift is not None and r.shift is not None:
                     shift_err.append(abs(r.shift - shift))
                 n += 1
-    return {"bands": n, "coverage_max_abs_err": max(cov_err), "coverage_mean_abs_err": float(np.mean(cov_err)),
-            "shift_max_abs_err_nm": max(shift_err), "shift_mean_abs_err_nm": float(np.mean(shift_err))}
+    return {
+        "bands": n,
+        "coverage_max_abs_err": max(cov_err),
+        "coverage_mean_abs_err": float(np.mean(cov_err)),
+        "shift_max_abs_err_nm": max(shift_err),
+        "shift_mean_abs_err_nm": float(np.mean(shift_err)),
+    }
 
 
 def main() -> None:
@@ -87,10 +93,12 @@ def main() -> None:
         bands = [eng.load_sensor(s) for s in SENSORS]
         timed(eng, metas[:5], bands, 1)  # warm-up
         reps = 1 if label == "reference" else 20
-        out[label] = {"sec_per_audit": timed(eng, metas, bands, reps),
-                      "sec_per_audit_incl_srf_load": end_to_end(eng, metas, reps),
-                      "peak_bytes_per_audit": peak_memory(eng, metas, bands),
-                      **accuracy(eng, metas, bands)}
+        out[label] = {
+            "sec_per_audit": timed(eng, metas, bands, reps),
+            "sec_per_audit_incl_srf_load": end_to_end(eng, metas, reps),
+            "peak_bytes_per_audit": peak_memory(eng, metas, bands),
+            **accuracy(eng, metas, bands),
+        }
         print(label, out[label], flush=True)
     r, n = out["reference"], out["refactored"]
     out["ratios"] = {

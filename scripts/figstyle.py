@@ -36,44 +36,55 @@ DOUBLE_COL_W = 183.0 * MM_TO_IN  # Nature full-width 183 mm
 
 
 def apply_style() -> None:
-    mpl.rcParams.update({
-        "font.family": "sans-serif",
-        "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
-        "font.size": 8.0,
-        "axes.titlesize": 8.5,
-        "axes.titleweight": "bold",
-        "axes.labelsize": 8.0,
-        "axes.labelcolor": PALETTE["ink"],
-        "axes.edgecolor": PALETTE["ink"],
-        "axes.linewidth": 0.7,
-        "xtick.labelsize": 7.2,
-        "ytick.labelsize": 7.2,
-        "xtick.color": PALETTE["ink"],
-        "ytick.color": PALETTE["ink"],
-        "xtick.major.width": 0.65,
-        "ytick.major.width": 0.65,
-        "xtick.major.size": 3.0,
-        "ytick.major.size": 3.0,
-        "xtick.direction": "out",
-        "ytick.direction": "out",
-        "legend.fontsize": 7.0,
-        "legend.frameon": False,
-        "grid.color": PALETTE["grid"],
-        "grid.linewidth": 0.55,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
-        "figure.facecolor": "#FFFFFF",
-        "axes.facecolor": "#FFFFFF",
-        "savefig.facecolor": "#FFFFFF",
-        "ps.fonttype": 42,
-        "pdf.fonttype": 42,
-        "svg.fonttype": "none",
-    })
+    mpl.rcParams.update(
+        {
+            "font.family": "sans-serif",
+            "font.sans-serif": ["Arial", "Helvetica", "DejaVu Sans"],
+            "font.size": 8.0,
+            "axes.titlesize": 8.5,
+            "axes.titleweight": "bold",
+            "axes.labelsize": 8.0,
+            "axes.labelcolor": PALETTE["ink"],
+            "axes.edgecolor": PALETTE["ink"],
+            "axes.linewidth": 0.7,
+            "xtick.labelsize": 7.2,
+            "ytick.labelsize": 7.2,
+            "xtick.color": PALETTE["ink"],
+            "ytick.color": PALETTE["ink"],
+            "xtick.major.width": 0.65,
+            "ytick.major.width": 0.65,
+            "xtick.major.size": 3.0,
+            "ytick.major.size": 3.0,
+            "xtick.direction": "out",
+            "ytick.direction": "out",
+            "legend.fontsize": 7.0,
+            "legend.frameon": False,
+            "grid.color": PALETTE["grid"],
+            "grid.linewidth": 0.55,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "figure.facecolor": "#FFFFFF",
+            "axes.facecolor": "#FFFFFF",
+            "savefig.facecolor": "#FFFFFF",
+            "ps.fonttype": 42,
+            "pdf.fonttype": 42,
+            "svg.fonttype": "none",
+        }
+    )
 
 
 def panel_label(ax: plt.Axes, letter: str, x: float = -0.10, y: float = 1.07) -> None:
-    ax.text(x, y, letter, transform=ax.transAxes, fontsize=10.5, fontweight="bold",
-            color=PALETTE["ink"], va="bottom", ha="left")
+    ax.text(
+        x,
+        y,
+        letter,
+        transform=ax.transAxes,
+        fontsize=10.5,
+        fontweight="bold",
+        color=PALETTE["ink"],
+        va="bottom",
+        ha="left",
+    )
 
 
 def save_figure(fig: plt.Figure, out_dir: Path, stem: str) -> tuple[Path, Path]:

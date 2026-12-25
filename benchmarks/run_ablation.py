@@ -58,8 +58,16 @@ def run_task(task: tuple[int, str, int]) -> list[dict]:
                 vals = [measure(b, sup) for b in bands]
                 meas[f"{int(m1)}|{kind}"] = (vals, blocked, hdr_fail, codes)
         for j, b in enumerate(bands):
-            row = dict(seed=seed, fault=fault, inst=inst, target=tk, band=b.name, err=float(lab.err_p95[j]),
-                       distorted=bool(lab.distorted[j]), resolvable=bool(lab.resolvable[j]))
+            row = dict(
+                seed=seed,
+                fault=fault,
+                inst=inst,
+                target=tk,
+                band=b.name,
+                err=float(lab.err_p95[j]),
+                distorted=bool(lab.distorted[j]),
+                resolvable=bool(lab.resolvable[j]),
+            )
             for key, (vals, blocked, hdr_fail, codes) in meas.items():
                 _, width, cov, shift, _ = vals[j]
                 row[key] = (None if blocked else cov, shift, width, blocked, hdr_fail, codes if j == 0 else None)
@@ -109,17 +117,23 @@ def metrics(rows: list[dict], key: str, rule: str) -> dict:
     fprec = c["ftp"] / max(c["ftp"] + c["ffp"], 1)
     frec = c["ftp"] / max(c["ftp"] + c["ffn"], 1)
     return {
-        "recall": rec, "far": c["fp"] / max(c["fp"] + c["tn"], 1), "f1": 2 * prec * rec / max(prec + rec, 1e-12),
-        "fail_precision": fprec, "fail_recall": frec, "fail_f1": 2 * fprec * frec / max(fprec + frec, 1e-12),
-        "missed_err_max": max(missed_err, default=0.0), "missed": c["fn"],
+        "recall": rec,
+        "far": c["fp"] / max(c["fp"] + c["tn"], 1),
+        "f1": 2 * prec * rec / max(prec + rec, 1e-12),
+        "fail_precision": fprec,
+        "fail_recall": frec,
+        "fail_f1": 2 * fprec * frec / max(fprec + frec, 1e-12),
+        "missed_err_max": max(missed_err, default=0.0),
+        "missed": c["fn"],
         "file_detect": sum(f["fail"] for _, f in hdr) / max(len(hdr), 1),
         "root_cause": sum(bool(f["codes"] & ROOT_CAUSE[fk[0]]) for fk, f in hdr) / max(len(hdr), 1),
         "silent_hdr_bands": sum(f["silent"] for _, f in hdr),
         "clean_file_far": sum(f["fail"] for f in clean) / max(len(clean), 1),
         "per_fault_recall": {f: v[0] / max(v[0] + v[2], 1) for f, v in per_fault.items()},
         "per_fault_far": {f: v[1] / max(v[1] + v[3], 1) for f, v in per_fault.items()},
-        "per_header_detect": {h: float(np.mean([f["fail"] for fk, f in hdr if fk[0] == h] or [0]))
-                              for h in sorted(HEADER_FAULTS)},
+        "per_header_detect": {
+            h: float(np.mean([f["fail"] for fk, f in hdr if fk[0] == h] or [0])) for h in sorted(HEADER_FAULTS)
+        },
     }
 
 
@@ -140,8 +154,20 @@ CONFIGS = {
     "M3 -> v1 OR rule (pre-upgrade)": ("1|gap_aware", "or_v1"),
     "M3 -> center shift only": ("1|gap_aware", "shift"),
 }
-SCALARS = ("recall", "far", "f1", "fail_precision", "fail_recall", "fail_f1", "file_detect", "root_cause",
-           "silent_hdr_bands", "clean_file_far", "missed_err_max", "missed")
+SCALARS = (
+    "recall",
+    "far",
+    "f1",
+    "fail_precision",
+    "fail_recall",
+    "fail_f1",
+    "file_detect",
+    "root_cause",
+    "silent_hdr_bands",
+    "clean_file_far",
+    "missed_err_max",
+    "missed",
+)
 
 
 def aggregate(rows: list[dict], seeds: list[int]) -> dict:
@@ -153,25 +179,37 @@ def aggregate(rows: list[dict], seeds: list[int]) -> dict:
             agg[m] = {f: float(np.mean([p[m][f] for p in per])) for f in per[0][m]}
         out[name] = agg
     sel = [r for r in rows if r["seed"] in seeds]
-    out["_meta"] = {"seeds": seeds, "band_rows": len(sel), "resolvable": sum(r["resolvable"] for r in sel),
-                    "distorted": sum(r["distorted"] and r["resolvable"] for r in sel)}
+    out["_meta"] = {
+        "seeds": seeds,
+        "band_rows": len(sel),
+        "resolvable": sum(r["resolvable"] for r in sel),
+        "distorted": sum(r["distorted"] and r["resolvable"] for r in sel),
+    }
     return out
 
 
 def to_markdown(agg: dict, title: str) -> str:
     pm = lambda v: f"{v[0] * 100:.1f} ± {v[1] * 100:.1f}"  # noqa: E731
     names = [n for n in agg if not n.startswith("_")]
-    lines = [f"### {title}", "",
-             "| Config | Band recall % | Band false-alarm % | FAIL precision % | FAIL F1 % | Missed distorted bands "
-             "| Header-defect file detection % | Root-cause diagnosis % | Silent distorted bands | Clean-file FAIL % |",
-             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    lines = [
+        f"### {title}",
+        "",
+        "| Config | Band recall % | Band false-alarm % | FAIL precision % | FAIL F1 % | Missed distorted bands "
+        "| Header-defect file detection % | Root-cause diagnosis % | Silent distorted bands | Clean-file FAIL % |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
     for n in names:
         a = agg[n]
-        lines.append(f"| {n} | {pm(a['recall'])} | {pm(a['far'])} | {pm(a['fail_precision'])} | {pm(a['fail_f1'])} | "
-                     f"{a['missed'][0]:.1f} | {pm(a['file_detect'])} | {pm(a['root_cause'])} | "
-                     f"{a['silent_hdr_bands'][0]:.1f} | {pm(a['clean_file_far'])} |")
-    for sub, key in (("band recall %", "per_fault_recall"), ("band false-alarm %", "per_fault_far"),
-                     ("header-defect file detection %", "per_header_detect")):
+        lines.append(
+            f"| {n} | {pm(a['recall'])} | {pm(a['far'])} | {pm(a['fail_precision'])} | {pm(a['fail_f1'])} | "
+            f"{a['missed'][0]:.1f} | {pm(a['file_detect'])} | {pm(a['root_cause'])} | "
+            f"{a['silent_hdr_bands'][0]:.1f} | {pm(a['clean_file_far'])} |"
+        )
+    for sub, key in (
+        ("band recall %", "per_fault_recall"),
+        ("band false-alarm %", "per_fault_far"),
+        ("header-defect file detection %", "per_header_detect"),
+    ):
         cols = list(agg[names[0]][key])
         lines += ["", f"Per-slice {sub}:", "", "| Config | " + " | ".join(cols) + " |", "|---|" + "---:|" * len(cols)]
         lines += [f"| {n} | " + " | ".join(f"{agg[n][key][c] * 100:.1f}" for c in cols) + " |" for n in names]
@@ -198,8 +236,9 @@ def main() -> None:
         cache.write_bytes(pickle.dumps(rows))
     seeds = sorted({r["seed"] for r in rows})
     full, held = aggregate(rows, seeds), aggregate(rows, [s for s in seeds if s >= 3])
-    (RESULTS / "ablation.json").write_text(json.dumps({"all_seeds": full, "held_out": held}, indent=1),
-                                           encoding="utf-8")
+    (RESULTS / "ablation.json").write_text(
+        json.dumps({"all_seeds": full, "held_out": held}, indent=1), encoding="utf-8"
+    )
     md = to_markdown(full, f"All seeds {seeds}") + "\n" + to_markdown(held, "Held-out seeds (3, 4)")
     (RESULTS / "ablation.md").write_text(md, encoding="utf-8")
     print(md)
