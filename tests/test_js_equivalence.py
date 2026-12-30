@@ -187,3 +187,32 @@ def test_python_vs_js_full_equivalence():
     py_svg = render_svg(py_ex[0], bd.load_sensor("sentinel2a")[1])
     assert js_out["svg_check"].startswith("<svg ") and js_out["svg_check"].endswith("</svg>\n")
     assert py_svg.count("<polyline") == js_out["svg_check"].count("<polyline")
+
+
+@pytest.mark.parametrize("spec", ["1-10,3", "95-111", "1-99999999999"])
+def test_mask_impact_parity(spec):
+    from dataclasses import replace
+
+    from banddoctor.impact import compare
+
+    source = ROOT / "examples/healthy/full_range_nm.hdr"
+    meta, issues = bd.load_source(source)
+    name, bands = bd.load_sensor("sentinel2a")
+    masked = replace(meta, bad_bands=bd.parse_band_spec(spec, size=len(meta.wavelength)))
+    expected = compare(
+        bd.audit(meta, name, bands, parse_issues=issues), bd.audit(masked, name, bands, parse_issues=issues)
+    )
+    actual = _run_node(
+        """
+        const bd = require('./space/engine.js'), data = require('./space/data.js');
+        const {text, spec} = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+        const [meta, issues] = bd.loadSourceText(text, '.hdr', 'test');
+        const [sensor, bands] = bd.loadSensorFromLibrary(data.sensors, 'sentinel2a');
+        const audit = () => bd.audit(meta, sensor, bands, null, issues);
+        const original = audit();
+        meta.bad_bands = bd.parseBandSpec(spec, meta.wavelength.length);
+        console.log(JSON.stringify(bd.maskImpact(original, audit())));
+        """,
+        {"text": source.read_text(encoding="utf-8"), "spec": spec},
+    )
+    assert actual == expected

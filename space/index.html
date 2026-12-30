@@ -63,6 +63,8 @@
             <input type="text" id="badBandsInput" placeholder="e.g. 1-10, 95-108">
           </div>
         </div>
+        <label for="showImpact"><input type="checkbox" id="showImpact" style="width:auto">
+          Compare with original mask</label>
         <div class="grid-3 field">
           <div>
             <label for="passCov">PASS &ge;</label>
@@ -106,6 +108,10 @@
         </div>
       </div>
 
+      <section id="impactCard" class="card hidden" aria-live="polite">
+        <h2 class="section-title">Mask impact</h2>
+        <div id="impactRows" style="white-space:pre-line;overflow-wrap:anywhere"></div>
+      </section>
       <section id="issuesCard" class="card hidden">
         <h2 class="section-title">Header &amp; Unit Checks</h2>
         <div id="issuesList" class="issues-list"></div>

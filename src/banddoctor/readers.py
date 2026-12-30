@@ -174,14 +174,20 @@ def parse_list(spec: str) -> list[float]:
         raise ParseError(f"cannot parse list {spec!r}") from e
 
 
-def parse_band_spec(spec: str) -> list[int]:
-    """1-based ``"1-5,100"`` -> 0-based indices."""
+def parse_band_spec(spec: str, *, size: int | None = None) -> list[int]:
+    """Convert 1-based ranges to indices. With a source size, retain one invalid
+    index for the header diagnostic without expanding a huge invalid range.
+    """
     out = []
     for part in filter(None, (p.strip() for p in spec.split(","))):
-        a, _, b = part.partition("-")
+        a, dash, b = part.partition("-")
+        if not re.fullmatch(r"[0-9]+", a.strip()) or (dash and not re.fullmatch(r"[0-9]+", b.strip())):
+            raise ParseError(f"bad band range {part!r}")
         lo, hi = int(a), int(b or a)
         if lo < 1 or hi < lo:
             raise ParseError(f"bad band range {part!r}")
+        if size is not None and hi > size:
+            return [size]
         out.extend(range(lo - 1, hi))
     return out
 

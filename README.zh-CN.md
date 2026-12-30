@@ -12,6 +12,21 @@
 
 </div>
 
+**1 分钟上手 · 屏蔽 10 个波段会影响 Sentinel-2A 的覆盖率吗？** 在项目根目录用 Python 3.10+ 对比原有掩码与额外屏蔽后的结果。
+
+```bash
+python -m pip install .
+banddoctor audit examples/healthy/full_range_nm.hdr --bad-bands 1-10 --show-impact
+```
+
+```text
+mask impact: 10 newly masked, 2 targets changed
+  B1: PASS 100.00% -> FAIL 0.00%
+  B2: PASS 100.00% -> FAIL 46.00%
+```
+
+屏蔽后审计失败，命令按约定返回 `1`。索引从 1 开始，前后均保留文件中的原始 BBL。只有启用 `--show-impact` 时，`--json` 才增加 `mask_impact`。元数据无法用于计算时标记 `comparable: false`。仅列出判定变化或覆盖率变化超过 `1e-12` 的目标波段。工具只读取元数据，不改动影像像元。离线打开[演示页](space/index.html)，选择 **Healthy**，输入 `1-10`，勾选 **Compare with original mask** 即可复现。
+
 ## 为什么需要 banddoctor？
 
 头文件可能把微米数值标成纳米，坏波段掩码也可能短于波长列表。即使两者都正确，删去的吸收区间仍会留下覆盖缺口。[实验报告](docs/experiment_report.md) · [离线演示](space/index.html)

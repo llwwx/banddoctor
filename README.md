@@ -12,6 +12,21 @@
 
 </div>
 
+**One minute · Will masking ten bands break Sentinel-2A coverage?** From a checkout with Python 3.10+, compare the existing mask with ten additional exclusions.
+
+```bash
+python -m pip install .
+banddoctor audit examples/healthy/full_range_nm.hdr --bad-bands 1-10 --show-impact
+```
+
+```text
+mask impact: 10 newly masked, 2 targets changed
+  B1: PASS 100.00% -> FAIL 0.00%
+  B2: PASS 100.00% -> FAIL 46.00%
+```
+
+The command exits `1` because the masked audit fails. Indices start at 1. The file’s original BBL stays in both audits. `--json` adds `mask_impact` only with `--show-impact`. Blocked metadata produces `comparable: false`. Only verdict changes or coverage changes greater than `1e-12` are listed. The tool reads metadata and leaves image pixels untouched. For an offline run, open [the demo](space/index.html), choose **Healthy**, enter `1-10` and check **Compare with original mask**.
+
 ## Why banddoctor?
 
 A header can contain micrometre values marked as nanometres, a bad-band mask shorter than the wavelength list, or a deleted absorption window. Check the metadata before requesting any resampled values. [Experiment report](docs/experiment_report.md) · [Offline demo](space/index.html)

@@ -87,3 +87,40 @@ def test_svg_write_error_is_usage_error(tmp_path, capsys):
     captured = capsys.readouterr()
     assert not captured.out
     assert "cannot write SVG" in captured.err
+
+
+def test_impact_is_opt_in_and_compares_the_same_source(capsys):
+    args = ["audit", str(EX / "healthy/full_range_nm.hdr"), "--bad-bands", "1-10,5", "--json"]
+    assert main(args) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert "mask_impact" not in report
+    assert main([*args, "--show-impact"]) == 1
+    compared = json.loads(capsys.readouterr().out)
+    impact = compared.pop("mask_impact")
+    assert compared == report
+    assert impact["comparable"] and impact["removed"] == 10
+    assert [(r["name"], r["before"], r["after"]) for r in impact["changes"]] == [
+        ("B1", "PASS", "FAIL"),
+        ("B2", "PASS", "FAIL"),
+    ]
+    assert impact["changes"][1]["coverage_after"] == pytest.approx(0.46, abs=0.00005)
+
+
+def test_impact_retains_existing_bbl(capsys):
+    args = ["audit", "--wavelengths", "400,410,420", "--units", "nm", "--bbl", "0,1,1", "--show-impact"]
+    assert main([*args, "--bad-bands", "1"]) == 1
+    assert "mask impact: 0 newly masked, 0 targets changed" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("spec", [[], ["--bad-bands", "1-"], ["--bad-bands", ","], ["--bad-bands", "2-1"]])
+def test_impact_rejects_invalid_requests(spec, capsys):
+    assert main(["audit", str(EX / "healthy/full_range_nm.hdr"), "--show-impact", *spec]) == 2
+    assert "error" in capsys.readouterr().err
+
+
+def test_huge_range_retains_the_header_diagnostic(capsys):
+    args = ["audit", str(EX / "healthy/full_range_nm.hdr"), "--show-impact", "--bad-bands", "1-99999999999"]
+    assert main([*args, "--json"]) == 1
+    report = json.loads(capsys.readouterr().out)
+    assert any(row["code"] == "BAD_BAND_INDEX" for row in report["issues"])
+    assert report["mask_impact"] == {"comparable": False, "removed": None, "changes": []}

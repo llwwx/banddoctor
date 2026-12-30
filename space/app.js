@@ -89,6 +89,30 @@
     return BD.loadSensorFromLibrary(DATA.sensors, $("sensorSelect").value);
   }
 
+  function invalidate(message) {
+    state.lastReport = null;
+    state.lastSvg = "";
+    $("errorBox").textContent = message;
+    $("errorBox").classList.remove("hidden");
+    $("topVerdict").textContent = "INPUT";
+    $("topVerdict").className = "badge badge-WARN";
+    document.querySelectorAll(".main > :not(#errorBox)").forEach(function (node) { node.hidden = true; });
+  }
+
+  function showImpact(impact) {
+    $("impactCard").classList.toggle("hidden", !impact);
+    if (!impact) return;
+    var lines = ["Unavailable (blocked header)"];
+    if (impact.comparable) {
+      lines = [impact.removed + " newly masked, " + impact.changes.length + " targets changed"];
+      impact.changes.forEach(function (row) {
+        lines.push(row.name + ": " + row.before + " " + (row.coverage_before * 100).toFixed(2) +
+          "% → " + row.after + " " + (row.coverage_after * 100).toFixed(2) + "%");
+      });
+    }
+    $("impactRows").textContent = lines.join("\n");
+  }
+
   function runAudit() {
     var errBox = $("errorBox");
     errBox.classList.add("hidden");
@@ -108,24 +132,33 @@
         meta.units = uOver;
       }
       var badSpec = $("badBandsInput").value.trim();
-      if (badSpec) meta.bad_bands = BD.parseBandSpec(badSpec);
+      if (badSpec) meta.bad_bands = BD.parseBandSpec(badSpec, (meta.wavelength || []).length);
 
       var cfg = {
-        pass_coverage: parseFloat($("passCov").value) || 0.98,
-        fail_coverage: parseFloat($("failCov").value) || 0.60,
-        fail_shift: parseFloat($("failShift").value) || 0.20
+        pass_coverage: $("passCov").valueAsNumber,
+        fail_coverage: $("failCov").valueAsNumber,
+        fail_shift: $("failShift").valueAsNumber
       };
+      if (!(0 <= cfg.fail_coverage && cfg.fail_coverage <= cfg.pass_coverage && cfg.pass_coverage <= 1 &&
+            0 <= cfg.fail_shift && cfg.fail_shift <= 2)) {
+        throw new Error("Require 0 ≤ FAIL ≤ PASS ≤ 1 and a relative shift limit in [0, 2].");
+      }
       var tgt = currentTarget();
       var rep = BD.audit(meta, tgt[0], tgt[1], cfg, parseIssues);
+      if ($("showImpact").checked && badSpec) {
+        var original = Object.assign({}, meta, { bad_bands: [] });
+        rep.mask_impact = BD.maskImpact(BD.audit(original, tgt[0], tgt[1], cfg, parseIssues), rep);
+      }
       var svg = BD.renderSvg(rep, tgt[1]);
       var elapsed = performance.now() - t0;
 
       state.lastReport = rep;
       state.lastSvg = svg;
+      document.querySelectorAll(".main > :not(#errorBox)").forEach(function (node) { node.hidden = false; });
+      showImpact(rep.mask_impact);
       renderAll(rep, elapsed);
     } catch (e) {
-      errBox.textContent = "Input error: " + (e && e.message ? e.message : String(e));
-      errBox.classList.remove("hidden");
+      invalidate("Input error: " + (e && e.message ? e.message : String(e)));
     }
   }
 
@@ -235,7 +268,7 @@
       $("customSrfStatus").classList.add("hidden");
       runAudit();
     });
-    ["sourceText", "unitsOverride", "badBandsInput", "passCov", "failCov", "failShift"].forEach(function (id) {
+    ["sourceText", "unitsOverride", "badBandsInput", "showImpact", "passCov", "failCov", "failShift"].forEach(function (id) {
       $(id).addEventListener("input", runAudit);
       $(id).addEventListener("change", runAudit);
     });
@@ -272,8 +305,7 @@
           });
           runAudit();
         } catch (e) {
-          $("errorBox").textContent = "SRF error: " + e.message;
-          $("errorBox").classList.remove("hidden");
+          invalidate("SRF error: " + e.message);
         }
       };
       reader.readAsText(file);

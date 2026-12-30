@@ -739,7 +739,23 @@
     ];
   }
 
-  function parseBandSpec(spec) {
+  function maskImpact(original, masked) {
+    if (original.mode === "blocked" || masked.mode === "blocked") {
+      return { comparable: false, removed: null, changes: [] };
+    }
+    var changes = [];
+    masked.bands.forEach(function (after, i) {
+      var before = original.bands[i];
+      if (before.verdict === after.verdict && Math.abs(before.coverage - after.coverage) <= 1e-12) return;
+      changes.push({
+        name: after.name, before: before.verdict, after: after.verdict,
+        coverage_before: before.coverage, coverage_after: after.coverage
+      });
+    });
+    return { comparable: true, removed: original.n_valid - masked.n_valid, changes: changes };
+  }
+
+  function parseBandSpec(spec, size) {
     var out = [];
     var parts = String(spec || "").split(",");
     for (var i = 0; i < parts.length; i++) {
@@ -751,6 +767,7 @@
       if (!/^\d+$/.test(aStr.trim()) || !/^\d+$/.test(bStr.trim())) throw new Error("bad band range '" + p + "'");
       var lo = parseInt(aStr, 10), hi = parseInt(bStr, 10);
       if (lo < 1 || hi < lo) throw new Error("bad band range '" + p + "'");
+      if (size !== undefined && hi > size) return [size];
       for (var k = lo - 1; k < hi; k++) out.push(k);
     }
     return out;
@@ -952,7 +969,7 @@
     checkHeader: checkHeader, localSteps: localSteps, buildSupport: buildSupport,
     measure: measure, decide: decide, audit: audit,
     parseEnviHeader: parseEnviHeader, parseCsv: parseCsv, parseJson: parseJson,
-    parseBandSpec: parseBandSpec, loadSourceText: loadSourceText,
+    maskImpact: maskImpact, parseBandSpec: parseBandSpec, loadSourceText: loadSourceText,
     loadSensorFromLibrary: loadSensorFromLibrary, loadSrfText: loadSrfText,
     renderSvg: renderSvg
   };

@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+import json
+from dataclasses import replace
 import sys
 from pathlib import Path
 
@@ -28,6 +30,7 @@ def _parser() -> argparse.ArgumentParser:
         a.add_argument(flag, help=f"{what}: '400,410,...' or '400:2500:10'")
     a.add_argument("--units", help="declare source wavelength units (nm|um); overrides the file")
     a.add_argument("--bad-bands", help="extra bad bands, 1-based: '1-5,100'")
+    a.add_argument("--show-impact", action="store_true", help="compare --bad-bands with the original source mask")
     a.add_argument("--pass-coverage", type=float, default=AuditConfig.pass_coverage)
     a.add_argument("--fail-coverage", type=float, default=AuditConfig.fail_coverage)
     a.add_argument("--json", action="store_true", help="print the JSON report")
@@ -48,7 +51,10 @@ def _source(ns: argparse.Namespace) -> tuple[SourceMeta, list[Issue]]:
         if meta.units and meta.units.strip().lower() != ns.units.strip().lower():
             issues.append(Issue("UNITS_OVERRIDE", INFO, f"file declares {meta.units!r}; --units {ns.units!r} used"))
         meta.units = ns.units
-    meta.bad_bands = parse_band_spec(ns.bad_bands) if ns.bad_bands else meta.bad_bands
+    if ns.bad_bands is not None:
+        meta.bad_bands = parse_band_spec(ns.bad_bands, size=len(meta.wavelength or []))
+    if ns.show_impact and not meta.bad_bands:
+        raise ParseError("--show-impact requires --bad-bands")
     return meta, issues
 
 
@@ -71,14 +77,26 @@ def main(argv: list[str] | None = None) -> int:
     except (ParseError, OSError, KeyError, ValueError) as e:
         print(f"banddoctor: error: {e}", file=sys.stderr)
         return EXIT_USAGE
-    rep = audit(meta, name, bands, AuditConfig(ns.pass_coverage, ns.fail_coverage), issues)
+    cfg = AuditConfig(ns.pass_coverage, ns.fail_coverage)
+    rep = audit(meta, name, bands, cfg, issues)
     if ns.svg:
         try:
             ns.svg.write_text(render_svg(rep, bands), encoding="utf-8")
         except OSError as e:
             print(f"banddoctor: error: cannot write SVG: {e}", file=sys.stderr)
             return EXIT_USAGE
-    print(render_json(rep) if ns.json else render_text(rep))
+    if ns.show_impact:
+        from .impact import compare, render_impact
+
+        original = audit(replace(meta, bad_bands=[]), name, bands, cfg, issues)
+        impact = compare(original, rep)
+        if ns.json:
+            print(json.dumps({**rep.to_dict(), "mask_impact": impact}, indent=2, ensure_ascii=False))
+        else:
+            print(render_text(rep))
+            print(render_impact(impact))
+    else:
+        print(render_json(rep) if ns.json else render_text(rep))
     return EXIT_FAIL if rep.verdict == FAIL else EXIT_OK
 
 

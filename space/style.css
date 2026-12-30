@@ -383,3 +383,5 @@ tbody tr:hover { background: #FAFBFD; }
 }
 
 .hidden { display: none !important; }
+
+.main > [hidden] { display: none !important; }
