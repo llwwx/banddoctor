@@ -8,17 +8,28 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand">
-      <h1>banddoctor</h1>
-      <span class="tagline">Pre-flight hyperspectral band &amp; SRF coverage auditor (client-side, zero upload)</span>
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">BD</span>
+        <div class="brand-text">
+          <div class="brand-row">
+            <h1>banddoctor</h1>
+            <span class="brand-scope">SPECTROSCOPY · SRF COVERAGE</span>
+          </div>
+          <span class="tagline">Pre-flight hyperspectral band &amp; SRF coverage auditor — client-side, zero upload</span>
+        </div>
+      </div>
+      <div class="topbar-status">
+        <span class="local-pill">Offline · Metadata only</span>
+        <span id="topVerdict" class="badge badge-PASS">PASS</span>
+      </div>
     </div>
-    <span id="topVerdict" class="badge badge-PASS">PASS</span>
   </header>
 
   <main class="layout">
     <aside class="sidebar">
       <section class="card">
-        <h2 class="section-title">1. Source Metadata</h2>
+        <h2 class="section-title">01 · Source Metadata</h2>
         <div class="field">
           <label for="exampleSelect">Built-in examples</label>
           <select id="exampleSelect"></select>
@@ -37,7 +48,7 @@
       </section>
 
       <section class="card">
-        <h2 class="section-title">2. Target Sensor &amp; Overrides</h2>
+        <h2 class="section-title">02 · Target Sensor &amp; Mask Overrides</h2>
         <div class="field">
           <label for="sensorSelect">Built-in target sensor</label>
           <select id="sensorSelect"></select>
@@ -47,7 +58,7 @@
             <input type="file" id="srfFile" accept=".csv,.txt,.json">
             Optional: load custom SRF table (<code>.csv</code> / <code>.json</code>)
           </label>
-          <div id="customSrfStatus" class="muted-note hidden" style="margin-top:6px;"></div>
+          <div id="customSrfStatus" class="muted-note hidden"></div>
         </div>
         <div class="grid-2 field">
           <div>
@@ -63,8 +74,10 @@
             <input type="text" id="badBandsInput" placeholder="e.g. 1-10, 95-108">
           </div>
         </div>
-        <label for="showImpact"><input type="checkbox" id="showImpact" style="width:auto">
-          Compare with original mask</label>
+        <label class="impact-toggle" for="showImpact">
+          <input type="checkbox" id="showImpact">
+          <span>Compare with original mask</span>
+        </label>
         <div class="grid-3 field">
           <div>
             <label for="passCov">PASS &ge;</label>
@@ -83,10 +96,10 @@
     </aside>
 
     <section class="main">
-      <div id="errorBox" class="error-box hidden"></div>
+      <div id="errorBox" class="error-box hidden" role="alert"></div>
 
       <div class="kpis">
-        <div class="kpi">
+        <div class="kpi kpi-verdict">
           <div class="label">Overall Verdict</div>
           <div class="value" id="kpiVerdict">-</div>
           <div class="sub" id="kpiMode">-</div>
@@ -108,10 +121,11 @@
         </div>
       </div>
 
-      <section id="impactCard" class="card hidden" aria-live="polite">
-        <h2 class="section-title">Mask impact</h2>
-        <div id="impactRows" style="white-space:pre-line;overflow-wrap:anywhere"></div>
+      <section id="impactCard" class="card impact-card hidden" aria-live="polite">
+        <h2 class="section-title">Mask impact · Original vs. Extra Bad Bands</h2>
+        <div id="impactRows" class="impact-rows"></div>
       </section>
+
       <section id="issuesCard" class="card hidden">
         <h2 class="section-title">Header &amp; Unit Checks</h2>
         <div id="issuesList" class="issues-list"></div>
@@ -119,11 +133,11 @@
 
       <section class="card">
         <div class="toolbar">
-          <h2 class="section-title" style="margin:0;">SRF Overlay Diagnostic</h2>
+          <h2 class="section-title">SRF Overlay Diagnostic</h2>
           <div class="btn-group">
             <button type="button" class="btn" id="btnDownloadSvg">Download SVG</button>
             <button type="button" class="btn" id="btnCopyJson">Copy JSON</button>
-            <button type="button" class="btn" id="btnDownloadJson">Download JSON</button>
+            <button type="button" class="btn btn-primary" id="btnDownloadJson">Download JSON</button>
           </div>
         </div>
         <div id="svgWrap" class="svg-wrap"></div>
@@ -132,7 +146,7 @@
 
       <section class="card">
         <div class="toolbar">
-          <h2 class="section-title" style="margin:0;">Per-Band Diagnostics</h2>
+          <h2 class="section-title">Per-Band Diagnostics</h2>
           <div class="btn-group" id="filterBtns">
             <button type="button" class="btn active" data-filter="ALL">All</button>
             <button type="button" class="btn" data-filter="FAIL">FAIL</button>

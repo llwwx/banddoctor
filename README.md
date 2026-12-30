@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="960" alt="banddoctor · Which bands survive resampling?">
-
-**Check wavelength units, missing bands and spectral response coverage before resampling.**
-
-<img src="assets/badges.svg" height="22" alt="banddoctor 0.2.0 · Python · stdlib · Ruff">
+<img src="assets/banner.svg" width="100%" alt="banddoctor · A wide spectrum can hide a gap.">
 
 **English** · [简体中文](README.zh-CN.md) · [CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml) · [License](LICENSE)
 
-[Why banddoctor?](#why-banddoctor) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+**Check wavelength units and spectral gaps before resampling. See which sensor bands lose coverage when you mask source bands.**
 
 </div>
 
@@ -27,11 +23,17 @@ mask impact: 10 newly masked, 2 targets changed
 
 The command exits `1` because the masked audit fails. Indices start at 1. The file’s original BBL stays in both audits. `--json` adds `mask_impact` only with `--show-impact`. Blocked metadata produces `comparable: false`. Only verdict changes or coverage changes greater than `1e-12` are listed. The tool reads metadata and leaves image pixels untouched. For an offline run, open [the demo](space/index.html), choose **Healthy**, enter `1-10` and check **Compare with original mask**.
 
-[Download demo · 33.2 s · 1080p · 4.3 MB](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.mp4) · [Bilingual captions](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.vtt) · [Actual export `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor_report.json) · [Release](https://github.com/llwwx/banddoctor/releases/tag/demo-20261230)
+**Earlier interface** · [Download demo · 33.2 s · 1080p · 4.3 MB](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.mp4) · [Bilingual captions](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.vtt) · [Actual export `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor_report.json) · [Release](https://github.com/llwwx/banddoctor/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/banddoctor/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="What changes when ten input bands are masked?" width="880"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
+
+<div align="center">
+
+[Why banddoctor?](#why-banddoctor) · [Quick start](#quick-start) · [Reading the result](#reading-the-result) · [Input, output and exit codes](#input-output-and-exit-codes) · [Release checks](#release-checks)
+
+</div>
 
 ## Why banddoctor?
 
@@ -221,6 +223,8 @@ Include a minimal header or custom SRF when reporting a surprising decision. Ins
 [Report an issue](https://github.com/llwwx/banddoctor/issues) · [MIT License](LICENSE)
 
 ## Release checks
+
+<img src="assets/badges.svg" alt="banddoctor 0.2.0 · Python · stdlib · Ruff">
 
 Run from a fresh checkout in an isolated environment. See the [workflow](.github/workflows/ci.yml) for the full platform matrix.
 

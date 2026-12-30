@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" width="960" alt="banddoctor · 哪些目标波段能被原始光谱覆盖？">
-
-**重采样前核查波长单位、缺失波段与目标光谱响应覆盖率。**
-
-<img src="assets/badges.zh-CN.svg" height="22" alt="banddoctor 0.2.0 · Python · 标准库 · Ruff">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="banddoctor · 光谱很宽，缺口也可能很深。">
 
 [English](README.md) · **简体中文** · [CI](https://github.com/llwwx/banddoctor/actions/workflows/ci.yml) · [许可](LICENSE)
 
-[为什么需要 banddoctor？](#为什么需要-banddoctor) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+**重采样前检查波长单位和光谱缺口，查看屏蔽源波段会让哪些传感器波段失去覆盖。**
 
 </div>
 
@@ -27,11 +23,17 @@ mask impact: 10 newly masked, 2 targets changed
 
 屏蔽后审计失败，命令按约定返回 `1`。索引从 1 开始，前后均保留文件中的原始 BBL。只有启用 `--show-impact` 时，`--json` 才增加 `mask_impact`。元数据无法用于计算时标记 `comparable: false`。仅列出判定变化或覆盖率变化超过 `1e-12` 的目标波段。工具只读取元数据，不改动影像像元。离线打开[演示页](space/index.html)，选择 **Healthy**，输入 `1-10`，勾选 **Compare with original mask** 即可复现。
 
-[下载演示视频 · 33.2 秒 · 1080p · 4.3 MB](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.mp4) · [双语字幕](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.vtt) · [实测导出 `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor_report.json) · [发布页](https://github.com/llwwx/banddoctor/releases/tag/demo-20261230)
+**上一版界面演示** · [下载演示视频 · 33.2 秒 · 1080p · 4.3 MB](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.mp4) · [双语字幕](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.vtt) · [实测导出 `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor_report.json) · [发布页](https://github.com/llwwx/banddoctor/releases/tag/demo-20261230)
 
 <a href="https://github.com/llwwx/banddoctor/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="额外屏蔽十个波段，哪些目标波段会受影响？" width="880"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
+
+<div align="center">
+
+[为什么需要 banddoctor？](#为什么需要-banddoctor) · [快速上手](#快速上手) · [解读结果](#解读结果) · [输入、输出与退出码](#输入输出与退出码) · [发布前验证](#发布前验证)
+
+</div>
 
 ## 为什么需要 banddoctor？
 
@@ -221,6 +223,8 @@ python scripts/make_figures.py           # 导出 800 dpi PNG 与矢量 EPS 至 
 [提交问题](https://github.com/llwwx/banddoctor/issues) · [MIT 许可证](LICENSE)
 
 ## 发布前验证
+
+<img src="assets/badges.zh-CN.svg" alt="banddoctor 0.2.0 · Python · 标准库 · Ruff">
 
 在独立环境中，从干净的仓库根目录运行。完整平台组合见 [CI 配置](.github/workflows/ci.yml)。
 

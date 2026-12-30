@@ -1,168 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" xml:lang="zh-CN" role="img" aria-labelledby="title">
-<title id="title">banddoctor · 哪些目标波段能被原始光谱覆盖？</title>
-<defs>
-<linearGradient id="base" x1="0" y1="0" x2="1" y2="1">
-<stop stop-color="#101d31"/><stop offset="1" stop-color="#0a1221"/>
-</linearGradient>
-<radialGradient id="light" cx="0.75" cy="0.25" r="0.8">
-<stop stop-color="#65ddd3" stop-opacity=".13"/><stop offset="1" stop-color="#65ddd3" stop-opacity="0"/>
-</radialGradient>
-</defs>
-<rect x="0.5" y="0.5" width="959" height="279" rx="18" fill="url(#base)" stroke="#314257"/>
-<rect x="1" y="1" width="958" height="278" rx="18" fill="url(#light)" stroke="none"/>
-<g opacity=".29">
-<circle cx="464" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="464" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="477" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="490" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="503" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="516" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="529" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="542" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="555" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="568" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="38" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="55" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="72" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="89" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="106" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="123" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="140" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="157" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="174" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="191" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="208" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="225" r="1.1" fill="#65ddd3" stroke="none"/>
-<circle cx="581" cy="242" r="1.1" fill="#65ddd3" stroke="none"/>
-</g>
-<g transform="translate(38 34) scale(.86)"><path d="M3 29H33M3 22C11 22 9 6 15 6S19 22 24 22 27 12 33 12M9 29V32M25 29V32" fill="none" stroke="#65ddd3" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-</g>
-<text x="82" y="57" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#65ddd3" text-anchor="start" font-weight="650">高光谱 · 光谱响应</text>
-<text x="36" y="128" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="56" fill="#f5f8ff" text-anchor="start" font-weight="650">banddoctor</text>
-<text x="40" y="170" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" fill="#aec3db" text-anchor="start" font-weight="400">哪些目标波段能被原始光谱覆盖？</text>
-<rect x="40" y="205" width="66" height="35" rx="17" fill="#13243a" stroke="#314257"/>
-<text x="73.0" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">ENVI</text>
-<rect x="115" y="205" width="120" height="35" rx="17" fill="#13243a" stroke="#314257"/>
-<text x="175.0" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">CSV + JSON</text>
-<rect x="244" y="205" width="109" height="35" rx="17" fill="#13243a" stroke="#314257"/>
-<text x="298.5" y="228" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#f5f8ff" text-anchor="middle" font-weight="650">响应覆盖率</text>
-<rect x="533" y="33" width="392" height="214" rx="14" fill="#0a1425" stroke="#374c64"/>
-<text x="557" y="69" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#f5f8ff" text-anchor="start" font-weight="650">Sentinel-2A MSI · 覆盖率</text>
-<path d="M557 85H901" fill="none" stroke="#314257" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="562" cy="113" r="4" fill="#ffad86" stroke="none"/>
-<text x="578" y="118" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">B1</text>
-<text x="900" y="118" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#ffad86" text-anchor="end" font-weight="650">38.9%   FAIL</text>
-<circle cx="562" cy="158" r="4" fill="#ffad86" stroke="none"/>
-<text x="578" y="163" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">B10</text>
-<text x="900" y="163" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#ffad86" text-anchor="end" font-weight="650">0.0%   FAIL</text>
-<circle cx="562" cy="203" r="4" fill="#65ddd3" stroke="none"/>
-<text x="578" y="208" font-family="Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16" fill="#aec3db" text-anchor="start" font-weight="400">B12</text>
-<text x="900" y="208" font-family="Consolas, Liberation Mono, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="17" fill="#65ddd3" text-anchor="end" font-weight="650">80.3%   WARN</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" xml:lang="zh-CN">
+<title id="title">banddoctor · 光谱很宽，缺口也可能很深。</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#072932" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M537 25L537 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M565 25L565 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M593 25L593 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M621 25L621 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M649 25L649 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M677 25L677 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M705 25L705 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M733 25L733 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M761 25L761 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M789 25L789 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M817 25L817 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M845 25L845 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M873 25L873 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M901 25L901 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M929 25L929 235" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 25L929 25" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 53L929 53" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 81L929 81" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 109L929 109" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 137L929 137" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 165L929 165" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 193L929 193" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<path d="M537 221L929 221" fill="none" stroke="#7DCFC9" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.12"/>
+<rect x="682" y="30" width="130" height="195" rx="1" fill="#FA9679" stroke="none" stroke-width="1" opacity="0.13"/>
+<path d="M682 30L682 225" fill="none" stroke="#FF9D85" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.8" stroke-dasharray="4 3"/>
+<path d="M812 30L812 225" fill="none" stroke="#FF9D85" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.8" stroke-dasharray="4 3"/>
+<rect x="541" y="134" width="5" height="90" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="551" y="116.66" width="5" height="107.34" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="561" y="100.2" width="5" height="123.8" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="571" y="87.62" width="5" height="136.38" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="581" y="81.34" width="5" height="142.66" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="591" y="82.34" width="5" height="141.66" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="601" y="89.82" width="5" height="134.18" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="611" y="101.38" width="5" height="122.62" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="621" y="113.74" width="5" height="110.26" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="631" y="123.71" width="5" height="100.29" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="641" y="129.2" width="5" height="94.8" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="651" y="129.68" width="5" height="94.32" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="661" y="126.21" width="5" height="97.79" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="671" y="120.82" width="5" height="103.18" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="681" y="115.83" width="5" height="108.17" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="821" y="151.06" width="5" height="72.94" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="831" y="133.26" width="5" height="90.74" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="841" y="116.9" width="5" height="107.1" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="851" y="105.08" width="5" height="118.92" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="861" y="99.66" width="5" height="124.34" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="871" y="100.71" width="5" height="123.29" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="881" y="106.6" width="5" height="117.4" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="891" y="114.52" width="5" height="109.48" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<rect x="901" y="121.52" width="5" height="102.48" rx="2" fill="#59CBB7" stroke="none" stroke-width="1" opacity="0.72"/>
+<path d="M697 223Q702 218 704 152Q706 76 710 71C716 63 725 67 728 81C733 100 736 211 744 223Z" fill="#AA694E" stroke="#FFB692" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="720" y="51" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="650" letter-spacing="0" fill="#FFD0BC" xml:space="preserve" style="white-space:pre;">B10</text>
+<path d="M536 225L929 225" fill="none" stroke="#82E7D7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.66"/>
+<text x="682" y="249" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="500" letter-spacing="0" fill="#EAFDF9" xml:space="preserve" style="white-space:pre;">1335</text>
+<text x="812" y="249" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="500" letter-spacing="0" fill="#EAFDF9" xml:space="preserve" style="white-space:pre;">1465</text>
+<text x="929" y="249" text-anchor="end" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="400" letter-spacing="0" fill="#C1DFE3" xml:space="preserve" style="white-space:pre;">nm</text>
+<g transform="translate(39 27) scale(0.92)" color="#82E7D7" fill="none" stroke="#82E7D7" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M2 23h4l5-18 5 23 5-17 5 12h4"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="2" fill="#82E7D7" xml:space="preserve" style="white-space:pre;">光谱覆盖</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="55" font-weight="680" letter-spacing="-1.6" fill="#EAFDF9" xml:space="preserve" style="white-space:pre;">banddoctor</text>
+<text x="41" y="171" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="24" font-weight="400" letter-spacing="0" fill="#C1DFE3" xml:space="preserve" style="white-space:pre;">光谱很宽，缺口也可能很深。</text>
+<path d="M42 212L78 212" fill="none" stroke="#82E7D7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#C1DFE3" xml:space="preserve" style="white-space:pre;">缺口中的 B10 覆盖率</text>
+<text x="234" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#82E7D7" xml:space="preserve" style="white-space:pre;">0.0%</text>
 </svg>
