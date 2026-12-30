@@ -46,7 +46,7 @@ Reproduced by `python benchmarks/run_ablation.py` on the shipped refactored engi
 | M3 → v1 OR rule | 100.0 ± 0.0 | 1.4 ± 0.3 | 88.7 ± 0.8 | 93.8 ± 0.6 | 100.0 ± 0.0 | 100.0 ± 0.0 | 0.0 ± 0.0 |
 | M3 → shift only | 99.7 ± 0.3 | 1.3 ± 0.2 | 89.8 ± 0.6 | 94.0 ± 0.5 | 100.0 ± 0.0 | 100.0 ± 0.0 | 0.0 ± 0.0 |
 
-![Per-fault slice recall, false-alarm, and header detection heatmaps](assets/figures/fig3_slice_heatmap.png)
+![Per-fault slice recall, false-alarm, and header detection heatmaps](../assets/figures/fig3_slice_heatmap.png)
 
 ### 2.3 Key Findings & Mechanism Upgrade
 

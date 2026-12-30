@@ -135,3 +135,15 @@ def test_agent_guides_present_synced_and_concise():
     c = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
     assert a == c, "AGENTS.md and CLAUDE.md must stay identical"
     assert len(a.splitlines()) <= 60, "Keep AGENTS.md/CLAUDE.md concise; move mechanical checks into tests"
+
+
+def test_document_figures_resolve_from_each_markdown_file():
+    for document in (ROOT / "README.md", ROOT / "README.zh-CN.md", ROOT / "docs/experiment_report.md"):
+        text = document.read_text(encoding="utf-8")
+        figures = re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", text)
+        figures.extend(re.findall(r'<img\b[^>]*\bsrc="([^"]+)"', text))
+        for href in figures:
+            if href.startswith(("http://", "https://")):
+                continue
+            image = (document.parent / href).resolve()
+            assert image.is_relative_to(ROOT) and image.is_file(), f"{document.name}: missing {href}"
