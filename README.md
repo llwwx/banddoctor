@@ -23,9 +23,9 @@ mask impact: 10 newly masked, 2 targets changed
 
 The command exits `1` because the masked audit fails. Indices start at 1. The file’s original BBL stays in both audits. `--json` adds `mask_impact` only with `--show-impact`. Blocked metadata produces `comparable: false`. Only verdict changes or coverage changes greater than `1e-12` are listed. The tool reads metadata and leaves image pixels untouched. For an offline run, open [the demo](space/index.html), choose **Healthy**, enter `1-10` and check **Compare with original mask**.
 
-**Earlier interface** · [Download demo · 33.2 s · 1080p · 4.3 MB](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.mp4) · [Bilingual captions](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.vtt) · [Actual export `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor_report.json) · [Release](https://github.com/llwwx/banddoctor/releases/tag/demo-20261230)
+[Download demo · 33.2 s · 1080p · 4.7 MB](https://github.com/llwwx/banddoctor/releases/download/showcase-20261230/banddoctor-demo.mp4) · [Bilingual captions](https://github.com/llwwx/banddoctor/releases/download/showcase-20261230/banddoctor-demo.vtt) · [Actual export `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/showcase-20261230/banddoctor_report.json) · [Release](https://github.com/llwwx/banddoctor/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/banddoctor/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="What changes when ten input bands are masked?" width="880"></a>
+<a href="https://github.com/llwwx/banddoctor/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="What changes when ten input bands are masked?" width="100%"></a>
 
 Open [assets/watch.html](assets/watch.html) in your local copy to play by chapter or watch a downloaded MP4 offline.
 

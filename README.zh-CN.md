@@ -23,9 +23,9 @@ mask impact: 10 newly masked, 2 targets changed
 
 屏蔽后审计失败，命令按约定返回 `1`。索引从 1 开始，前后均保留文件中的原始 BBL。只有启用 `--show-impact` 时，`--json` 才增加 `mask_impact`。元数据无法用于计算时标记 `comparable: false`。仅列出判定变化或覆盖率变化超过 `1e-12` 的目标波段。工具只读取元数据，不改动影像像元。离线打开[演示页](space/index.html)，选择 **Healthy**，输入 `1-10`，勾选 **Compare with original mask** 即可复现。
 
-**上一版界面演示** · [下载演示视频 · 33.2 秒 · 1080p · 4.3 MB](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.mp4) · [双语字幕](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor-demo.vtt) · [实测导出 `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/demo-20261230/banddoctor_report.json) · [发布页](https://github.com/llwwx/banddoctor/releases/tag/demo-20261230)
+[下载演示视频 · 33.2 秒 · 1080p · 4.7 MB](https://github.com/llwwx/banddoctor/releases/download/showcase-20261230/banddoctor-demo.mp4) · [双语字幕](https://github.com/llwwx/banddoctor/releases/download/showcase-20261230/banddoctor-demo.vtt) · [实测导出 `banddoctor_report.json`](https://github.com/llwwx/banddoctor/releases/download/showcase-20261230/banddoctor_report.json) · [发布页](https://github.com/llwwx/banddoctor/releases/tag/showcase-20261230)
 
-<a href="https://github.com/llwwx/banddoctor/releases/tag/demo-20261230"><img src="assets/preview.webp" alt="额外屏蔽十个波段，哪些目标波段会受影响？" width="880"></a>
+<a href="https://github.com/llwwx/banddoctor/releases/tag/showcase-20261230"><img src="assets/preview.webp" alt="额外屏蔽十个波段，哪些目标波段会受影响？" width="100%"></a>
 
 解压仓库后，双击 [assets/watch.html](assets/watch.html) 可按章节播放，也可选取已下载的 MP4 离线观看。
 
